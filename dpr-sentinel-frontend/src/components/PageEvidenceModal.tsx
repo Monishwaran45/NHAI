@@ -12,7 +12,7 @@ function highlightText(text: string, needle?: string | null) {
   if (!needle || needle.trim().length < 2) {
     return <span>{text}</span>;
   }
-  const escaped = needle.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escaped = needle.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
   const parts = text.split(new RegExp(`(${escaped})`, "gi"));
   return (
     <>
