@@ -145,3 +145,26 @@ def test_scanned_page_goes_through_ocr(tmp_path, svc):
     summ = svc.records(p["id"], "structure_summary")
     assert summ and summ[0].data["stated_count"] == 20 and summ[0].provenance.confidence < 1.0
     assert svc.records(p["id"], "clearance")[0].data["name"] == "Forest Clearance"
+
+
+def test_multi_document_pdf_and_xlsx_e2e_export(svc, schedule_pdf, tmp_path):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Peak hour traffic"
+    ws.append(["Location", "Direction", "Period", "Vehicles", "PCU"])
+    ws.append(["Dediyapada Bypass", "UP", "peak hour", 3530, 1050])
+    xlsx_path = tmp_path / "Traffic_report.xlsx"
+    wb.save(xlsx_path)
+
+    p = svc.create_project("Multi-doc E2E")
+    r_pdf = svc.upload_document(p["id"], schedule_pdf, schedule_pdf.name, use_llm=False)
+    r_xlsx = svc.upload_document(p["id"], xlsx_path, xlsx_path.name, doc_class="traffic_report", use_llm=False)
+    assert r_pdf["extraction"]["records_by_kind"] and r_xlsx["extraction"]["records_by_kind"]
+
+    run = svc.run(p["id"])
+    checks = {o.check_id for o in run.observations}
+    assert {"RECON.STRUCTURE_COUNT", "R-TRF-01"} <= checks
+
+    pdf_bytes, _, _ = svc.export(p["id"], run.run_id, "pdf")
+    xlsx_bytes, _, _ = svc.export(p["id"], run.run_id, "xlsx")
+    assert pdf_bytes.startswith(b"%PDF") and xlsx_bytes.startswith(b"PK")

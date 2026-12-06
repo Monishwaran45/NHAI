@@ -48,3 +48,18 @@ def test_upload_rejects_unknown_type(client):
     pid = client.post("/projects", json={"name": "x"}).json()["id"]
     r = client.post(f"/projects/{pid}/documents", files={"file": ("a.exe", b"MZ", "application/octet-stream")})
     assert r.status_code == 415
+
+
+def test_token_auth_and_viewer_rbac(client, monkeypatch):
+    monkeypatch.setenv("DPR_API_TOKEN", "secret-nhai-token")
+    assert client.get("/health").status_code == 200
+    assert client.post("/projects", json={"name": "Denied"}).status_code == 401
+    assert client.post("/projects", json={"name": "Denied"},
+                       headers={"Authorization": "Bearer wrong"}).status_code == 401
+    assert client.post("/projects", json={"name": "Viewer"},
+                       headers={"Authorization": "Bearer secret-nhai-token",
+                                "X-Officer-Role": "viewer"}).status_code == 403
+    ok = client.post("/projects", json={"name": "Authorized"},
+                     headers={"Authorization": "Bearer secret-nhai-token",
+                              "X-Officer-Role": "officer"})
+    assert ok.status_code == 201

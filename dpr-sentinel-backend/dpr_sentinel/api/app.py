@@ -5,11 +5,13 @@ Docs: http://127.0.0.1:8000/docs
 """
 from __future__ import annotations
 
+import hmac
+import os
 import tempfile
 from pathlib import Path
 from typing import Optional
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 
@@ -37,6 +39,24 @@ def service() -> DPRService:
     return _service
 
 
+def require_auth(request: Request, svc: DPRService = Depends(service)) -> str:
+    """Enforce optional bearer/API token auth (DPR_API_TOKEN) and return caller role."""
+    token = svc.cfg.api_token or os.environ.get("DPR_API_TOKEN", "")
+    if token:
+        auth = request.headers.get("Authorization", "")
+        supplied = auth[7:].strip() if auth.startswith("Bearer ") else request.headers.get("X-API-Token", "")
+        if not supplied or not hmac.compare_digest(supplied, token):
+            raise HTTPException(401, "Missing or invalid API token")
+    return request.headers.get("X-Officer-Role", "officer").strip().lower() or "officer"
+
+
+def require_officer(role: str = Depends(require_auth)) -> str:
+    """Block read-only viewer role from mutating project state or officer reviews."""
+    if role == "viewer":
+        raise HTTPException(403, "Viewer role is read-only")
+    return role
+
+
 def _nf(fn, *a, **kw):
     try:
         return fn(*a, **kw)
@@ -60,7 +80,7 @@ def health():
 
 # ------------------------------------------------------------------ projects
 @app.post("/projects", status_code=201)
-def create_project(body: ProjectCreate, svc: DPRService = Depends(service)):
+def create_project(body: ProjectCreate, _role: str = Depends(require_officer), svc: DPRService = Depends(service)):
     return svc.create_project(body.name, body.meta)
 
 
@@ -78,7 +98,8 @@ def get_project(pid: str, svc: DPRService = Depends(service)):
 # ----------------------------------------------------------------- documents
 @app.post("/projects/{pid}/documents", response_model=DocumentUploadResult, status_code=201)
 async def upload_document(pid: str, file: UploadFile = File(...), doc_class: Optional[str] = Form(None),
-                          use_llm: Optional[bool] = Form(None), svc: DPRService = Depends(service)):
+                          use_llm: Optional[bool] = Form(None), _role: str = Depends(require_officer),
+                          svc: DPRService = Depends(service)):
     suffix = Path(file.filename or "upload").suffix.lower()
     if suffix not in {".pdf", ".xlsx", ".xlsm", ".csv", ".txt"}:
         raise HTTPException(415, f"Unsupported file type {suffix}")
@@ -116,7 +137,8 @@ def document_page(did: str, page: int, svc: DPRService = Depends(service)):
 
 # ------------------------------------------------------------------- records
 @app.post("/projects/{pid}/records/import")
-def import_records(pid: str, body: ImportRecordsRequest, svc: DPRService = Depends(service)):
+def import_records(pid: str, body: ImportRecordsRequest, _role: str = Depends(require_officer),
+                   svc: DPRService = Depends(service)):
     return _nf(svc.import_records, pid, [r.model_dump() for r in body.records], body.replace)
 
 
@@ -127,7 +149,8 @@ def list_records(pid: str, kind: Optional[str] = None, svc: DPRService = Depends
 
 # ---------------------------------------------------------------------- runs
 @app.post("/projects/{pid}/runs", response_model=RunResult, status_code=201)
-def create_run(pid: str, body: Optional[RunRequest] = None, svc: DPRService = Depends(service)):
+def create_run(pid: str, body: Optional[RunRequest] = None, _role: str = Depends(require_officer),
+               svc: DPRService = Depends(service)):
     return _nf(svc.run, pid, body.modules if body else None)
 
 
@@ -168,7 +191,8 @@ def export(pid: str, run_id: str, format: str = Query("xlsx", pattern="^(xlsx|pd
 
 # ------------------------------------------------------------------- reviews
 @app.put("/projects/{pid}/observations/{fingerprint}/review")
-def review(pid: str, fingerprint: str, body: ReviewRequest, svc: DPRService = Depends(service)):
+def review(pid: str, fingerprint: str, body: ReviewRequest, _role: str = Depends(require_officer),
+           svc: DPRService = Depends(service)):
     return _nf(svc.review, pid, fingerprint, body.status, body.remarks, body.officer)
 
 
