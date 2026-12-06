@@ -5,9 +5,27 @@ highlighted in the review workbench just like digital text.
 """
 from __future__ import annotations
 
+import os
+import shutil
+from pathlib import Path
 from typing import Optional
 
 from ..config import settings
+
+
+def find_tesseract() -> Optional[str]:
+    """Return path to the tesseract executable on PATH or standard Windows install locations."""
+    found = shutil.which("tesseract")
+    if found:
+        return found
+    for candidate in (
+        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Tesseract-OCR" / "tesseract.exe",
+    ):
+        if candidate.is_file():
+            return str(candidate)
+    return None
 
 
 def ocr_page_image(image, scale: float, engine: Optional[str] = None, lang: Optional[str] = None) -> tuple[str, list[dict], float]:
@@ -28,6 +46,10 @@ def ocr_page_image(image, scale: float, engine: Optional[str] = None, lang: Opti
 
 def _tesseract(image, scale: float, lang: str) -> tuple[str, list[dict], float]:
     import pytesseract
+
+    cmd = find_tesseract()
+    if cmd:
+        pytesseract.pytesseract.tesseract_cmd = cmd
 
     data = pytesseract.image_to_data(image, lang=lang, output_type=pytesseract.Output.DICT)
     words, confs, lines = [], [], {}

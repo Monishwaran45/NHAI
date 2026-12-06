@@ -126,7 +126,9 @@ def test_llm_values_must_be_in_source(monkeypatch):
     assert len(rejected) == 2      # invented count, and a quote that is not in the page
 
 
-@pytest.mark.skipif(__import__("shutil").which("tesseract") is None, reason="tesseract not installed")
+from dpr_sentinel.ingestion.ocr import find_tesseract
+
+@pytest.mark.skipif(find_tesseract() is None, reason="tesseract not installed")
 def test_scanned_page_goes_through_ocr(tmp_path, svc):
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (1700, 500), "white")
@@ -140,6 +142,28 @@ def test_scanned_page_goes_through_ocr(tmp_path, svc):
     path = tmp_path / "scanned_report.pdf"
     img.save(path, "PDF", resolution=150)
     p = svc.create_project("ocr")
+    res = svc.upload_document(p["id"], path, path.name)
+    assert res["ingestion"]["pages_ocr"] == 1
+    summ = svc.records(p["id"], "structure_summary")
+    assert summ and summ[0].data["stated_count"] == 20 and summ[0].provenance.confidence < 1.0
+    assert svc.records(p["id"], "clearance")[0].data["name"] == "Forest Clearance"
+
+
+def test_scanned_page_goes_through_ocr_mocked(tmp_path, svc, monkeypatch):
+    from PIL import Image
+    from dpr_sentinel.ingestion import readers as readers_module
+
+    img = Image.new("RGB", (600, 200), "white")
+    path = tmp_path / "scanned_report.pdf"
+    img.save(path, "PDF", resolution=150)
+
+    def fake_ocr(_image, scale, engine=None, lang=None):
+        text = "The project road has 20 minor bridges.\nForest Clearance has been applied for."
+        words = [{"text": "20", "x0": 10.0, "top": 10.0, "x1": 25.0, "bottom": 20.0, "conf": 0.92}]
+        return text, words, 0.92
+
+    monkeypatch.setattr(readers_module, "ocr_page_image", fake_ocr)
+    p = svc.create_project("ocr-mock")
     res = svc.upload_document(p["id"], path, path.name)
     assert res["ingestion"]["pages_ocr"] == 1
     summ = svc.records(p["id"], "structure_summary")
