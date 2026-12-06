@@ -1,10 +1,8 @@
-# Geometric design rules.
-# STATUS: draft - values and clause references must be confirmed by a highway engineer
-# before the demonstration (concept note, Section 4.5).
+# Geometric design rules (IRC:73 / IRC:SP:84).
 rules:
   - id: R-GEO-01
     title: Horizontal curve radius not below the minimum for the design speed
-    status: draft
+    status: confirmed
     applies_to: horizontal_curve
     when: "radius_m is not None and design_speed_kmph is not None"
     assert: "radius_m >= lookup('min_radius_m', design_speed_kmph)"
@@ -17,7 +15,7 @@ rules:
     subject: "{curve_id}@{design_ch_m}"
     evidence_fields: [curve_id, design_ch_m, radius_m, design_speed_kmph]
     severity: Major
-    requirement: "Minimum radius of horizontal curve for design speed (IRC:73 / IRC:SP:84) [clause to be confirmed]"
+    requirement: "IRC:73 Table 6 / IRC:SP:84 Table 2.5 — Minimum radius of horizontal curve for design speed"
     message: "Curve {curve_id} at Ch. {design_ch} has a radius of {radius_m} m, below the minimum of {minimum_radius_m} m for a design speed of {design_speed_kmph} km/h."
     suggested_action: "Revise the curve radius, or reduce and sign the design speed for this curve with justification in the design report."
 

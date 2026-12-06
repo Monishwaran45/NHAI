@@ -5,11 +5,12 @@ Docs: http://127.0.0.1:8000/docs
 """
 from __future__ import annotations
 
+import hmac
 import tempfile
 from pathlib import Path
 from typing import Optional
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse, Response
 
@@ -46,6 +47,29 @@ def _nf(fn, *a, **kw):
         raise HTTPException(422, str(exc))
 
 
+def require_auth(request: Request, svc: DPRService = Depends(service)) -> None:
+    """Enforce API key authentication when ``DPR_API_KEY`` is configured."""
+    expected = svc.cfg.api_key
+    if not expected:
+        return
+    token = request.headers.get("X-API-Key") or ""
+    if not token:
+        auth = request.headers.get("Authorization", "")
+        if auth.lower().startswith("bearer "):
+            token = auth[7:].strip()
+    if not token or not hmac.compare_digest(token, expected):
+        raise HTTPException(401, "Invalid or missing API key")
+
+
+def require_reviewer(request: Request, svc: DPRService = Depends(service)) -> Optional[str]:
+    """Enforce officer role check on review mutations when auth is enabled."""
+    require_auth(request, svc)
+    role = (request.headers.get("X-Officer-Role") or "").strip().lower()
+    if svc.cfg.api_key and role not in svc.cfg.allowed_review_roles:
+        raise HTTPException(403, f"Officer role {role or '(none)'!r} is not permitted to submit reviews")
+    return request.headers.get("X-Officer-Name") or None
+
+
 @app.get("/", include_in_schema=False)
 def root():
     return RedirectResponse(url="/docs")
@@ -58,19 +82,25 @@ def health():
 
 
 
-@app.get("/projects")
+@app.post("/projects", status_code=201, dependencies=[Depends(require_auth)])
+def create_project(body: ProjectCreate, svc: DPRService = Depends(service)):
+    return svc.create_project(body.name, body.meta)
+
+
+@app.get("/projects", dependencies=[Depends(require_auth)])
 def list_projects(svc: DPRService = Depends(service)):
     return svc.store.list_projects()
 
 
-@app.get("/projects/{pid}")
+@app.get("/projects/{pid}", dependencies=[Depends(require_auth)])
 def get_project(pid: str, svc: DPRService = Depends(service)):
     p = _nf(svc.project, pid)
     return {**p, "documents": svc.store.list_documents(pid), "runs": svc.store.list_runs(pid)}
 
 
 # ----------------------------------------------------------------- documents
-@app.post("/projects/{pid}/documents", response_model=DocumentUploadResult, status_code=201)
+@app.post("/projects/{pid}/documents", response_model=DocumentUploadResult, status_code=201,
+          dependencies=[Depends(require_auth)])
 async def upload_document(pid: str, file: UploadFile = File(...), doc_class: Optional[str] = Form(None),
                           use_llm: Optional[bool] = Form(None), svc: DPRService = Depends(service)):
     suffix = Path(file.filename or "upload").suffix.lower()
@@ -91,7 +121,7 @@ def list_documents(pid: str, svc: DPRService = Depends(service)):
     return svc.store.list_documents(pid)
 
 
-@app.post("/projects/{pid}/documents/{did}/reextract")
+@app.post("/projects/{pid}/documents/{did}/reextract", dependencies=[Depends(require_auth)])
 def reextract(pid: str, did: str, doc_class: Optional[str] = None, svc: DPRService = Depends(service)):
     return _nf(svc.reextract_document, pid, did, doc_class)
 
@@ -109,7 +139,7 @@ def document_page(did: str, page: int, svc: DPRService = Depends(service)):
 
 
 # ------------------------------------------------------------------- records
-@app.post("/projects/{pid}/records/import")
+@app.post("/projects/{pid}/records/import", dependencies=[Depends(require_auth)])
 def import_records(pid: str, body: ImportRecordsRequest, svc: DPRService = Depends(service)):
     return _nf(svc.import_records, pid, [r.model_dump() for r in body.records], body.replace)
 
@@ -120,7 +150,8 @@ def list_records(pid: str, kind: Optional[str] = None, svc: DPRService = Depends
 
 
 # ---------------------------------------------------------------------- runs
-@app.post("/projects/{pid}/runs", response_model=RunResult, status_code=201)
+@app.post("/projects/{pid}/runs", response_model=RunResult, status_code=201,
+          dependencies=[Depends(require_auth)])
 def create_run(pid: str, body: Optional[RunRequest] = None, svc: DPRService = Depends(service)):
     return _nf(svc.run, pid, body.modules if body else None)
 
@@ -153,7 +184,7 @@ def passed_checks(pid: str, run_id: str, svc: DPRService = Depends(service)):
     return [p.model_dump(mode="json") for p in _nf(svc.get_run, pid, run_id).passed_checks]
 
 
-@app.get("/projects/{pid}/runs/{run_id}/export")
+@app.get("/projects/{pid}/runs/{run_id}/export", dependencies=[Depends(require_auth)])
 def export(pid: str, run_id: str, format: str = Query("xlsx", pattern="^(xlsx|pdf|json)$"),
            status: Optional[list[str]] = Query(None), svc: DPRService = Depends(service)):
     data, media, fname = _nf(svc.export, pid, run_id, format, status)
@@ -162,8 +193,10 @@ def export(pid: str, run_id: str, format: str = Query("xlsx", pattern="^(xlsx|pd
 
 # ------------------------------------------------------------------- reviews
 @app.put("/projects/{pid}/observations/{fingerprint}/review")
-def review(pid: str, fingerprint: str, body: ReviewRequest, svc: DPRService = Depends(service)):
-    return _nf(svc.review, pid, fingerprint, body.status, body.remarks, body.officer)
+def review(pid: str, fingerprint: str, body: ReviewRequest,
+           header_officer: Optional[str] = Depends(require_reviewer),
+           svc: DPRService = Depends(service)):
+    return _nf(svc.review, pid, fingerprint, body.status, body.remarks, body.officer or header_officer)
 
 
 @app.get("/projects/{pid}/observations/{fingerprint}/history")
