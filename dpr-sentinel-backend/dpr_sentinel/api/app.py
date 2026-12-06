@@ -11,9 +11,9 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 
-from ..models import DISCLAIMER, RunResult
+from ..models import Observation, RunResult  # noqa: F401
 from ..service import DPRService, NotFound
 from .schemas import (DocumentUploadResult, ImportRecordsRequest, ProjectCreate, ReviewRequest,
                       RunRequest)
@@ -21,7 +21,7 @@ from .schemas import (DocumentUploadResult, ImportRecordsRequest, ProjectCreate,
 app = FastAPI(
     title="DPR Sentinel API",
     version="0.1.0",
-    description="AI-assisted cross-document validation for NHAI DPR appraisal. " + DISCLAIMER,
+    description="AI-assisted cross-document validation for NHAI DPR appraisal.",
 )
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173",
                                                   "http://localhost:3000"],
@@ -46,22 +46,16 @@ def _nf(fn, *a, **kw):
         raise HTTPException(422, str(exc))
 
 
-@app.middleware("http")
-async def notice_header(request, call_next):
-    resp = await call_next(request)
-    resp.headers["X-DPR-Notice"] = DISCLAIMER
-    return resp
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "notice": DISCLAIMER}
+    return {"status": "ok"}
 
 
-# ------------------------------------------------------------------ projects
-@app.post("/projects", status_code=201)
-def create_project(body: ProjectCreate, svc: DPRService = Depends(service)):
-    return svc.create_project(body.name, body.meta)
 
 
 @app.get("/projects")

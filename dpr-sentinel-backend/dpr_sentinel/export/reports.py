@@ -45,7 +45,6 @@ def to_xlsx(run: RunResult, project_name: str, statuses: Optional[list[str]] = N
     ws = wb.active
     ws.title = "Observations"
     ws.append([f"DPR Sentinel - {project_name}"])
-    ws.append([DISCLAIMER])
     ws.append([f"Run {run.run_id} | {run.created_at} | input {run.input_hash} | rules {run.rules_version}"])
     ws.append([])
     head = ["ID", "Severity", "Category", "Check", "Observation", "Evidence", "Requirement", "Suggested action",
@@ -61,7 +60,6 @@ def to_xlsx(run: RunResult, project_name: str, statuses: Optional[list[str]] = N
     for c in ws[hdr_row]:
         c.font = Font(bold=True)
     ws["A1"].font = Font(bold=True, size=13)
-    ws["A2"].font = Font(italic=True, color="C00000")
     widths = [7, 10, 14, 24, 60, 70, 40, 50, 10, 30, 14, 30, 14, 20, 18]
     for i, w in enumerate(widths, start=1):
         ws.column_dimensions[ws.cell(hdr_row, i).column_letter].width = w
@@ -104,14 +102,11 @@ def to_pdf(run: RunResult, project_name: str, statuses: Optional[list[str]] = No
     def stamp(canvas, _doc):
         canvas.saveState()
         canvas.setFont("Helvetica-Oblique", 8)
-        canvas.setFillColor(colors.HexColor("#C00000"))
-        canvas.drawString(12 * mm, 6 * mm, DISCLAIMER)
         canvas.setFillColor(colors.grey)
         canvas.drawRightString(landscape(A4)[0] - 12 * mm, 6 * mm, f"Run {run.run_id} - page {_doc.page}")
         canvas.restoreState()
 
     story = [Paragraph(f"DPR Sentinel - Review observations: {escape(project_name)}", ss["Title"]),
-             Paragraph(DISCLAIMER, warn),
              Paragraph(f"Run {run.run_id} | {run.created_at} | input hash {run.input_hash} | rule set "
                        f"{run.rules_version}", small),
              Paragraph("Observations by severity: " + ", ".join(f"{k} {v}" for k, v in run.summary["by_severity"].items()),

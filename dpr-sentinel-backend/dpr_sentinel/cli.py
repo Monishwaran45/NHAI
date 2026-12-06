@@ -18,8 +18,7 @@ FIXTURE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "nh753
 
 
 def _print_run(run) -> None:
-    print(f"\nRun {run.run_id}  input {run.input_hash}  rules {run.rules_version}")
-    print("Machine-generated, pending officer review.\n")
+    print(f"\nRun {run.run_id}  input {run.input_hash}  rules {run.rules_version}\n")
     for o in run.observations:
         print(f"{o.id:5} {o.severity.value:9} {o.check_id:28} {o.statement}")
     print(f"\nPassed checks: {len(run.passed_checks)}")

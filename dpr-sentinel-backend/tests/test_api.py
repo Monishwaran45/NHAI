@@ -39,7 +39,7 @@ def test_api_flow(client, raw_records):
     x = client.get(f"/projects/{pid}/runs/{run['run_id']}/export", params={"format": "xlsx"})
     assert x.status_code == 200 and x.content[:2] == b"PK"
     j = client.get(f"/projects/{pid}/runs/{run['run_id']}/export", params={"format": "json"})
-    assert json.loads(j.content)["notice"].startswith("Machine-generated")
+    assert json.loads(j.content)["observations"]
     assert client.get("/projects/nope").status_code == 404
     assert client.get("/rules").json()["rules"]
 
