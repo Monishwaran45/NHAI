@@ -9,10 +9,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { api } from "../api/client";
+import { validateReviewDecision } from "../domain/appraisal";
+import { useAsyncResource } from "../hooks/useAsyncResource";
 import type {
   Evidence,
   Observation,
-  ReviewHistoryEntry,
   ReviewStatus,
 } from "../types/api";
 import {
@@ -26,7 +27,12 @@ interface ObservationDetailProps {
   projectId: string;
   observation: Observation | null;
   officer: string;
-  onReviewSubmitted: (updatedFingerprint: string, status: ReviewStatus, remarks: string | null) => void;
+  onSubmitReview: (
+    fingerprint: string,
+    status: ReviewStatus,
+    remarks: string | null,
+    officer: string
+  ) => Promise<void>;
   onInspectEvidence: (ev: Evidence) => void;
 }
 
@@ -34,39 +40,28 @@ export function ObservationDetail({
   projectId,
   observation,
   officer,
-  onReviewSubmitted,
+  onSubmitReview,
   onInspectEvidence,
 }: ObservationDetailProps) {
   const [remarks, setRemarks] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [history, setHistory] = useState<Array<ReviewHistoryEntry>>([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
+
+  const fingerprint = observation?.fingerprint ?? null;
+  const {
+    data: history,
+    loading: loadingHistory,
+    reload: reloadHistory,
+  } = useAsyncResource(
+    () => api.getReviewHistory(projectId, fingerprint ?? ""),
+    [projectId, fingerprint],
+    Boolean(fingerprint)
+  );
 
   useEffect(() => {
     setError(null);
     setRemarks(observation?.officer_remarks ?? "");
-    if (!observation) {
-      setHistory([]);
-      return;
-    }
-    let cancelled = false;
-    setLoadingHistory(true);
-    api
-      .getReviewHistory(projectId, observation.fingerprint)
-      .then((rows) => {
-        if (!cancelled) {setHistory(rows);}
-      })
-      .catch(() => {
-        if (!cancelled) {setHistory([]);}
-      })
-      .finally(() => {
-        if (!cancelled) {setLoadingHistory(false);}
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [projectId, observation]);
+  }, [observation]);
 
   if (!observation) {
     return (
@@ -82,29 +77,28 @@ export function ObservationDetail({
   }
 
   async function handleReview(status: ReviewStatus) {
-    if (!observation) {return;}
-    const trimmedRemarks = remarks.trim();
-    if (status === "rejected" && !trimmedRemarks) {
-      setError("A rejection must carry the officer's remarks.");
+    if (!observation) {
+      return;
+    }
+    const validationError = validateReviewDecision(status, remarks);
+    if (validationError) {
+      setError(validationError);
       return;
     }
     setSubmitting(true);
     setError(null);
     try {
-      await api.submitReview(projectId, observation.fingerprint, {
-        status,
-        remarks: trimmedRemarks || undefined,
-        officer: officer.trim() || "Appraisal Officer",
-      });
-      const updatedHistory = await api.getReviewHistory(projectId, observation.fingerprint);
-      setHistory(updatedHistory);
-      onReviewSubmitted(observation.fingerprint, status, trimmedRemarks || null);
+      const trimmedRemarks = remarks.trim() || null;
+      await onSubmitReview(observation.fingerprint, status, trimmedRemarks, officer);
+      reloadHistory();
     } catch (error_) {
       setError(error_ instanceof Error ? error_.message : "Failed to submit review");
     } finally {
       setSubmitting(false);
     }
   }
+
+  const auditEntries = history ?? [];
 
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -294,11 +288,11 @@ export function ObservationDetail({
           </div>
           {loadingHistory ? (
             <p className="mt-1 text-xs text-slate-400">Loading history...</p>
-          ) : history.length === 0 ? (
+          ) : auditEntries.length === 0 ? (
             <p className="mt-1 text-xs text-slate-400">No review actions recorded yet.</p>
           ) : (
             <ul className="mt-1.5 space-y-1.5">
-              {history.map((entry) => (
+              {auditEntries.map((entry) => (
                 <li
                   key={entry.id}
                   className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Database,
   Download,
@@ -7,17 +7,25 @@ import {
   Upload,
 } from "lucide-react";
 import { api } from "../api/client";
+import { ConfidencePill } from "../components/Badges";
 import type {
   DocClass,
+  DocumentUploadResult,
   ProjectDetail,
   RecordItem,
   RecordKind,
 } from "../types/api";
-import { ConfidencePill } from "../components/Badges";
 
 interface DocumentsPageProps {
   project: ProjectDetail | null;
-  onProjectRefresh: () => Promise<void>;
+  records: Array<RecordItem>;
+  loadingRecords: boolean;
+  onUploadDocument: (
+    file: File,
+    options?: { docClass?: string; useLlm?: boolean }
+  ) => Promise<DocumentUploadResult>;
+  onReextractDocument: (did: string, docClass: string) => Promise<void>;
+  onImportRecords: (rawJson: string, replace: boolean) => Promise<number>;
 }
 
 const DOC_CLASSES: Array<DocClass> = [
@@ -54,7 +62,14 @@ const RECORD_KINDS: Array<RecordKind> = [
   "facility_summary",
 ];
 
-export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps) {
+export function DocumentsPage({
+  project,
+  records,
+  loadingRecords,
+  onUploadDocument,
+  onReextractDocument,
+  onImportRecords,
+}: DocumentsPageProps) {
   const [docClass, setDocClass] = useState<string>("");
   const [useLlm, setUseLlm] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -62,9 +77,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const [reextractingId, setReextractingId] = useState<string | null>(null);
-
-  const [records, setRecords] = useState<Array<RecordItem>>([]);
-  const [loadingRecords, setLoadingRecords] = useState(false);
   const [kindFilter, setKindFilter] = useState<string>("");
 
   const [showImportModal, setShowImportModal] = useState(false);
@@ -72,26 +84,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   const [replaceRecords, setReplaceRecords] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
-
-  const fetchRecords = useCallback(async () => {
-    if (!project) {
-      setRecords([]);
-      return;
-    }
-    setLoadingRecords(true);
-    try {
-      const list = await api.listRecords(project.id);
-      setRecords(list);
-    } catch {
-      setRecords([]);
-    } finally {
-      setLoadingRecords(false);
-    }
-  }, [project]);
-
-  useEffect(() => {
-    void fetchRecords();
-  }, [fetchRecords]);
 
   const recordCountsByKind = useMemo(() => {
     const map: Record<string, number> = {};
@@ -102,18 +94,22 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   }, [records]);
 
   const filteredRecords = useMemo(() => {
-    if (!kindFilter) {return records;}
+    if (!kindFilter) {
+      return records;
+    }
     return records.filter((r) => r.kind === kindFilter);
   }, [records, kindFilter]);
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file || !project) {return;}
+    if (!file || !project) {
+      return;
+    }
     setUploading(true);
     setUploadMessage(null);
     setUploadError(null);
     try {
-      const res = await api.uploadDocument(project.id, file, {
+      const res = await onUploadDocument(file, {
         docClass: docClass || undefined,
         useLlm,
       });
@@ -122,7 +118,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
           res.extraction.records ?? "canonical"
         } records.`
       );
-      await Promise.all([onProjectRefresh(), fetchRecords()]);
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Upload failed");
     } finally {
@@ -132,12 +127,13 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   }
 
   async function handleReextract(did: string, newClass: string) {
-    if (!project) {return;}
+    if (!project) {
+      return;
+    }
     setReextractingId(did);
     setUploadError(null);
     try {
-      await api.reextractDocument(project.id, did, newClass);
-      await Promise.all([onProjectRefresh(), fetchRecords()]);
+      await onReextractDocument(did, newClass);
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Re-extraction failed");
     } finally {
@@ -147,24 +143,16 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
   async function handleImportJson(e: React.FormEvent) {
     e.preventDefault();
-    if (!project) {return;}
+    if (!project) {
+      return;
+    }
     setImporting(true);
     setImportError(null);
     try {
-      const parsed: unknown = JSON.parse(importJson);
-      const list: unknown = Array.isArray(parsed)
-        ? parsed
-        : typeof parsed === "object" && parsed !== null && "records" in parsed
-          ? parsed.records
-          : null;
-      if (!Array.isArray(list) || !list.every((item): item is RecordItem => typeof item === "object" && item !== null && "kind" in item && "data" in item)) {
-        throw new Error("Expected a JSON array of records or { records: [...] }");
-      }
-      const res = await api.importRecords(project.id, list, replaceRecords);
-      setUploadMessage(`Imported ${res.imported} canonical record(s).`);
+      const count = await onImportRecords(importJson, replaceRecords);
+      setUploadMessage(`Imported ${count} canonical record(s).`);
       setShowImportModal(false);
       setImportJson("");
-      await fetchRecords();
     } catch (error) {
       setImportError(error instanceof Error ? error.message : "Failed to import records");
     } finally {

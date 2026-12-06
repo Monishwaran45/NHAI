@@ -1,40 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { api } from "../api/client";
-import type { RulesResponse } from "../types/api";
 import { SeverityBadge } from "../components/Badges";
+import { useAsyncResource } from "../hooks/useAsyncResource";
 
 export function RulesPage() {
-  const [data, setData] = useState<RulesResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, loading, error } = useAsyncResource(() => api.listRules(), []);
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    api
-      .listRules()
-      .then((res) => {
-        if (!cancelled) {setData(res);}
-      })
-      .catch((error_: unknown) => {
-        if (!cancelled) {
-          setError(error_ instanceof Error ? error_.message : "Failed to load rules");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {setLoading(false);}
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const filteredRules = useMemo(() => {
-    if (!data) {return [];}
+    if (!data) {
+      return [];
+    }
     const q = query.trim().toLowerCase();
-    if (!q) {return data.rules;}
+    if (!q) {
+      return data.rules;
+    }
     return data.rules.filter((r) =>
       `${r.id} ${r.title} ${r.applies_to} ${r.requirement ?? ""}`.toLowerCase().includes(q)
     );

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   CheckCircle2,
   Download,
@@ -8,6 +8,18 @@ import {
   Search,
 } from "lucide-react";
 import { api } from "../api/client";
+import {
+  CategoryBadge,
+  ReviewStatusBadge,
+  SeverityBadge,
+} from "../components/Badges";
+import { ObservationDetail } from "../components/ObservationDetail";
+import { PageEvidenceModal } from "../components/PageEvidenceModal";
+import {
+  countReviewed,
+  filterObservations,
+  summarizeSeverities,
+} from "../domain/appraisal";
 import type {
   Evidence,
   ProjectDetail,
@@ -16,18 +28,23 @@ import type {
   Severity,
   ValidationModule,
 } from "../types/api";
-import {
-  CategoryBadge,
-  ReviewStatusBadge,
-  SeverityBadge,
-} from "../components/Badges";
-import { ObservationDetail } from "../components/ObservationDetail";
-import { PageEvidenceModal } from "../components/PageEvidenceModal";
 
 interface WorkbenchPageProps {
   project: ProjectDetail | null;
+  selectedRunId: string | null;
+  runResult: RunResult | null;
+  loadingRun: boolean;
+  runningValidation: boolean;
+  runError: string | null;
   officer: string;
-  onProjectRefresh: () => Promise<void>;
+  onSelectRun: (runId: string) => void;
+  onRunValidation: (modules?: Array<ValidationModule>) => Promise<void>;
+  onSubmitReview: (
+    fingerprint: string,
+    status: ReviewStatus,
+    remarks: string | null,
+    officer: string
+  ) => Promise<void>;
 }
 
 const ALL_MODULES: Array<{ id: ValidationModule; label: string }> = [
@@ -41,15 +58,16 @@ const SEVERITIES: Array<Severity> = ["Critical", "Major", "Minor", "Advisory"];
 
 export function WorkbenchPage({
   project,
+  selectedRunId,
+  runResult,
+  loadingRun,
+  runningValidation,
+  runError,
   officer,
-  onProjectRefresh,
+  onSelectRun,
+  onRunValidation,
+  onSubmitReview,
 }: WorkbenchPageProps) {
-  const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
-  const [runResult, setRunResult] = useState<RunResult | null>(null);
-  const [loadingRun, setLoadingRun] = useState(false);
-  const [runningValidation, setRunningValidation] = useState(false);
-  const [runError, setRunError] = useState<string | null>(null);
-
   const [selectedModules, setSelectedModules] = useState<Array<ValidationModule>>([
     "reconciliation",
     "arithmetic",
@@ -65,142 +83,46 @@ export function WorkbenchPage({
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadedRunKeyRef = useRef<string | null>(null);
+  const filteredObservations = useMemo(
+    () =>
+      filterObservations(runResult?.observations ?? [], {
+        severity: severityFilter,
+        category: categoryFilter,
+        status: statusFilter,
+        query: searchQuery,
+      }),
+    [runResult, severityFilter, categoryFilter, statusFilter, searchQuery]
+  );
 
-  useEffect(() => {
-    if (!project) {
-      setRunResult(null);
-      setSelectedRunId(null);
-      setSelectedFingerprint(null);
-      loadedRunKeyRef.current = null;
-      return;
+  const activeFingerprint = useMemo(() => {
+    const observations = runResult?.observations ?? [];
+    if (selectedFingerprint && observations.some((o) => o.fingerprint === selectedFingerprint)) {
+      return selectedFingerprint;
     }
-    setSelectedRunId((prev) =>
-      prev && project.runs.some((r) => r.id === prev) ? prev : project.runs[0]?.id ?? null
-    );
-  }, [project]);
-
-  const projectId = project?.id ?? null;
-
-  useEffect(() => {
-    if (!projectId || !selectedRunId) {
-      setRunResult(null);
-      return;
-    }
-    const runKey = `${projectId}:${selectedRunId}`;
-    if (loadedRunKeyRef.current === runKey) {
-      return;
-    }
-    let cancelled = false;
-    setLoadingRun(true);
-    setRunError(null);
-    api
-      .getRun(projectId, selectedRunId)
-      .then((res) => {
-        if (!cancelled) {
-          loadedRunKeyRef.current = runKey;
-          setRunResult(res);
-          setSelectedFingerprint((prev) => {
-            if (prev && res.observations.some((o) => o.fingerprint === prev)) {
-              return prev;
-            }
-            return res.observations[0]?.fingerprint ?? null;
-          });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setRunError(error instanceof Error ? error.message : "Failed to load run");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {setLoadingRun(false);}
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [projectId, selectedRunId]);
-
-  const filteredObservations = useMemo(() => {
-    if (!runResult) {return [];}
-    const q = searchQuery.trim().toLowerCase();
-    return runResult.observations.filter((o) => {
-      if (severityFilter && o.severity !== severityFilter) {return false;}
-      if (categoryFilter && o.category !== categoryFilter) {return false;}
-      if (statusFilter && o.status !== statusFilter) {return false;}
-      if (q) {
-        const hay = `${o.id} ${o.check_id} ${o.statement} ${o.requirement ?? ""}`.toLowerCase();
-        if (!hay.includes(q)) {return false;}
-      }
-      return true;
-    });
-  }, [runResult, severityFilter, categoryFilter, statusFilter, searchQuery]);
-
-  const selectedObservation = useMemo(() => {
-    if (!runResult || !selectedFingerprint) {return null;}
-    return runResult.observations.find((o) => o.fingerprint === selectedFingerprint) ?? null;
+    return observations[0]?.fingerprint ?? null;
   }, [runResult, selectedFingerprint]);
 
-  const severityCounts = useMemo(() => {
-    const counts: Record<Severity, number> = {
-      Critical: 0,
-      Major: 0,
-      Minor: 0,
-      Advisory: 0,
-    };
-    for (const o of runResult?.observations ?? []) {
-      counts[o.severity] = (counts[o.severity] ?? 0) + 1;
+  const selectedObservation = useMemo(() => {
+    if (!runResult || !activeFingerprint) {
+      return null;
     }
-    return counts;
-  }, [runResult]);
+    return runResult.observations.find((o) => o.fingerprint === activeFingerprint) ?? null;
+  }, [runResult, activeFingerprint]);
 
-  const reviewedCount = useMemo(() => {
-    if (!runResult) {return 0;}
-    return runResult.observations.filter((o) => o.status !== "pending_review").length;
-  }, [runResult]);
+  const severityCounts = useMemo(
+    () => summarizeSeverities(runResult?.observations ?? []),
+    [runResult]
+  );
 
-  async function handleRunValidation() {
-    if (!project) {return;}
-    setRunningValidation(true);
-    setRunError(null);
-    try {
-      const modules =
-        selectedModules.length === ALL_MODULES.length ? undefined : selectedModules;
-      const created = await api.createRun(project.id, modules);
-      loadedRunKeyRef.current = `${created.project_id}:${created.run_id}`;
-      setRunResult(created);
-      setSelectedRunId(created.run_id);
-      setSelectedFingerprint(created.observations[0]?.fingerprint ?? null);
-      await onProjectRefresh();
-    } catch (error) {
-      setRunError(error instanceof Error ? error.message : "Validation run failed");
-    } finally {
-      setRunningValidation(false);
-    }
-  }
+  const reviewedCount = useMemo(
+    () => countReviewed(runResult?.observations ?? []),
+    [runResult]
+  );
 
-  function handleReviewUpdated(
-    fingerprint: string,
-    status: ReviewStatus,
-    remarks: string | null
-  ) {
-    setRunResult((prev) => {
-      if (!prev) {return prev;}
-      return {
-        ...prev,
-        observations: prev.observations.map((o) =>
-          o.fingerprint === fingerprint
-            ? {
-                ...o,
-                status,
-                officer_remarks: remarks,
-                reviewed_by: officer.trim() || "Appraisal Officer",
-                reviewed_at: new Date().toISOString(),
-              }
-            : o
-        ),
-      };
-    });
+  async function handleRunClick() {
+    const modules =
+      selectedModules.length === ALL_MODULES.length ? undefined : selectedModules;
+    await onRunValidation(modules);
   }
 
   function toggleModule(mod: ValidationModule) {
@@ -227,7 +149,7 @@ export function WorkbenchPage({
           <button
             type="button"
             disabled={runningValidation || selectedModules.length === 0}
-            onClick={handleRunValidation}
+            onClick={handleRunClick}
             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
           >
             {runningValidation ? (
@@ -260,7 +182,7 @@ export function WorkbenchPage({
           {project.runs.length > 0 && (
             <select
               value={selectedRunId ?? ""}
-              onChange={(e) => setSelectedRunId(e.target.value)}
+              onChange={(e) => onSelectRun(e.target.value)}
               aria-label="Select validation run"
               className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
             >
@@ -449,7 +371,7 @@ export function WorkbenchPage({
                   </div>
                 ) : (
                   filteredObservations.map((obs) => {
-                    const active = obs.fingerprint === selectedFingerprint;
+                    const active = obs.fingerprint === activeFingerprint;
                     return (
                       <button
                         key={obs.fingerprint}
@@ -507,7 +429,7 @@ export function WorkbenchPage({
               projectId={project.id}
               observation={selectedObservation}
               officer={officer}
-              onReviewSubmitted={handleReviewUpdated}
+              onSubmitReview={onSubmitReview}
               onInspectEvidence={(ev) => setInspectingEvidence(ev)}
             />
           </div>

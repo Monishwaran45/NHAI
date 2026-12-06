@@ -1,67 +1,31 @@
-import { useEffect, useState } from "react";
 import { ExternalLink, FileText, X } from "lucide-react";
 import { api } from "../api/client";
-import type { Evidence, PageContent } from "../types/api";
+import { splitHighlightedSpan } from "../domain/appraisal";
+import { useAsyncResource } from "../hooks/useAsyncResource";
+import type { Evidence } from "../types/api";
 
 interface PageEvidenceModalProps {
   evidence: Evidence | null;
   onClose: () => void;
 }
 
-function highlightText(text: string, needle?: string | null) {
-  if (!needle || needle.trim().length < 2) {
-    return <span>{text}</span>;
-  }
-  const escaped = needle.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
-  const parts = text.split(new RegExp(`(${escaped})`, "gi"));
-  return (
-    <>
-      {parts.map((part, idx) =>
-        part.toLowerCase() === needle.toLowerCase() ? (
-          <mark key={idx} className="rounded bg-amber-200 px-0.5 font-semibold text-slate-900">
-            {part}
-          </mark>
-        ) : (
-          <span key={idx}>{part}</span>
-        )
-      )}
-    </>
-  );
-}
-
 export function PageEvidenceModal({ evidence, onClose }: PageEvidenceModalProps) {
-  const [pageData, setPageData] = useState<PageContent | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const docId = evidence?.document_id ?? null;
+  const pageNum = evidence?.page ?? null;
 
-  useEffect(() => {
-    if (!evidence?.document_id || !evidence.page) {
-      setPageData(null);
-      setError(null);
-      return;
-    }
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-    api
-      .getDocumentPage(evidence.document_id, evidence.page)
-      .then((res) => {
-        if (!cancelled) {setPageData(res);}
-      })
-      .catch((error_: unknown) => {
-        if (!cancelled) {
-          setError(error_ instanceof Error ? error_.message : "Failed to load page text");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {setLoading(false);}
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [evidence]);
+  const { data: pageData, loading, error } = useAsyncResource(
+    () => api.getDocumentPage(docId ?? "", pageNum ?? 1),
+    [docId, pageNum],
+    Boolean(docId && pageNum)
+  );
 
-  if (!evidence) {return null;}
+  if (!evidence) {
+    return null;
+  }
+
+  const segments = pageData
+    ? splitHighlightedSpan(pageData.text || "(Empty page text)", evidence.raw_text)
+    : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
@@ -139,7 +103,15 @@ export function PageEvidenceModal({ evidence, onClose }: PageEvidenceModalProps)
                 )}
               </div>
               <pre className="max-h-[48vh] overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800">
-                {highlightText(pageData.text || "(Empty page text)", evidence.raw_text)}
+                {segments.map((seg, idx) =>
+                  seg.highlighted ? (
+                    <mark key={idx} className="rounded bg-amber-200 px-0.5 font-semibold text-slate-900">
+                      {seg.text}
+                    </mark>
+                  ) : (
+                    <span key={idx}>{seg.text}</span>
+                  )
+                )}
               </pre>
             </div>
           )}
