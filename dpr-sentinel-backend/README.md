@@ -5,8 +5,7 @@ appraisal (NHAI Innovation Hackathon 8.0). It reads DPR documents, extracts the 
 other, checks them for consistency, completeness and compliance, and returns evidence-linked observations for
 officer review.
 
-> Every output is **machine-generated, pending officer review**. The tool assists Principal and Domain Experts and
-> Appraisal Committees; it does not replace them.
+
 
 ## Design principles (from the concept note)
 
