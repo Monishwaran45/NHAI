@@ -87,7 +87,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   }
 
   useEffect(() => {
-    fetchRecords();
+    void fetchRecords();
   }, [project?.id]);
 
   const recordCountsByKind = useMemo(() => {

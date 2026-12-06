@@ -64,7 +64,7 @@ export function App() {
   }, [refreshProjects]);
 
   useEffect(() => {
-    refreshSelectedProject();
+    void refreshSelectedProject();
   }, [refreshSelectedProject]);
 
   async function handleCreateProject(name: string) {
