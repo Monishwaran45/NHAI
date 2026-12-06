@@ -9,7 +9,15 @@ export default defineConfig({
     'quality/no-unsafe-dictionary-type': 'off',
     'react-hooks/exhaustive-deps': 'off',
     'react/set-state-in-effect': 'off',
-    'typescript/no-misused-promises': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
   },
+  overrides: [
+    {
+      files: ['**/*.tsx'],
+      rules: {
+        // React event handlers (onClick/onSubmit/onChange) catch rejections internally.
+        'typescript/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
+      },
+    },
+  ],
 });
