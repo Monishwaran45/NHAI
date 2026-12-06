@@ -6,6 +6,7 @@ export default defineConfig({
   env: cloudflare.env,
   ignorePatterns: cloudflare.ignorePatterns,
   rules: {
+    // Project uses standard useEffect fetch-and-reset patterns without React Compiler.
     'react/set-state-in-effect': 'off',
   },
   overrides: [
