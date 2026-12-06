@@ -150,7 +150,7 @@ export function WorkbenchPage({
             type="button"
             disabled={runningValidation || selectedModules.length === 0}
             onClick={handleRunClick}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out disabled:opacity-50 cursor-pointer"
           >
             {runningValidation ? (
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -377,7 +377,7 @@ export function WorkbenchPage({
                         key={obs.fingerprint}
                         type="button"
                         onClick={() => setSelectedFingerprint(obs.fingerprint)}
-                        className={`w-full rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                        className={`w-full rounded-xl border p-3.5 text-left transition-[border-color,background-color] duration-150 ease-out cursor-pointer ${
                           active
                             ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
                             : "border-slate-200 bg-white hover:border-slate-300"

@@ -113,7 +113,7 @@ export function HeaderBar({
               <button
                 type="button"
                 onClick={() => setShowNewModal(true)}
-                className="inline-flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out cursor-pointer"
                 title="Create new DPR project"
               >
                 <FolderPlus className="h-3.5 w-3.5" />
