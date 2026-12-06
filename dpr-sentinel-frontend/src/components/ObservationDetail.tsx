@@ -40,7 +40,7 @@ export function ObservationDetail({
   const [remarks, setRemarks] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [history, setHistory] = useState<ReviewHistoryEntry[]>([]);
+  const [history, setHistory] = useState<Array<ReviewHistoryEntry>>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
 
   useEffect(() => {

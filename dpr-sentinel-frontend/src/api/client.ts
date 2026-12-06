@@ -61,8 +61,8 @@ export const api = {
     return request<HealthResponse>("/health");
   },
 
-  listProjects(): Promise<ProjectSummary[]> {
-    return request<ProjectSummary[]>("/projects");
+  listProjects(): Promise<Array<ProjectSummary>> {
+    return request<Array<ProjectSummary>>("/projects");
   },
 
   createProject(name: string, meta: Record<string, unknown> = {}): Promise<ProjectDetail> {
@@ -77,8 +77,8 @@ export const api = {
     return request<ProjectDetail>(`/projects/${encodeURIComponent(pid)}`);
   },
 
-  listDocuments(pid: string): Promise<DocumentItem[]> {
-    return request<DocumentItem[]>(`/projects/${encodeURIComponent(pid)}/documents`);
+  listDocuments(pid: string): Promise<Array<DocumentItem>> {
+    return request<Array<DocumentItem>>(`/projects/${encodeURIComponent(pid)}/documents`);
   },
 
   uploadDocument(
@@ -119,14 +119,14 @@ export const api = {
     return request<PageContent>(`/documents/${encodeURIComponent(did)}/pages/${page}`);
   },
 
-  listRecords(pid: string, kind?: string): Promise<RecordItem[]> {
+  listRecords(pid: string, kind?: string): Promise<Array<RecordItem>> {
     const qs = kind ? `?kind=${encodeURIComponent(kind)}` : "";
-    return request<RecordItem[]>(`/projects/${encodeURIComponent(pid)}/records${qs}`);
+    return request<Array<RecordItem>>(`/projects/${encodeURIComponent(pid)}/records${qs}`);
   },
 
   importRecords(
     pid: string,
-    records: RecordItem[],
+    records: Array<RecordItem>,
     replace = false
   ): Promise<{ imported: number }> {
     return request<{ imported: number }>(`/projects/${encodeURIComponent(pid)}/records/import`, {
@@ -136,11 +136,11 @@ export const api = {
     });
   },
 
-  listRuns(pid: string): Promise<RunListItem[]> {
-    return request<RunListItem[]>(`/projects/${encodeURIComponent(pid)}/runs`);
+  listRuns(pid: string): Promise<Array<RunListItem>> {
+    return request<Array<RunListItem>>(`/projects/${encodeURIComponent(pid)}/runs`);
   },
 
-  createRun(pid: string, modules?: ValidationModule[]): Promise<RunResult> {
+  createRun(pid: string, modules?: Array<ValidationModule>): Promise<RunResult> {
     return request<RunResult>(`/projects/${encodeURIComponent(pid)}/runs`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -160,25 +160,25 @@ export const api = {
     pid: string,
     runId: string,
     filters?: {
-      severity?: string[];
+      severity?: Array<string>;
       document?: string;
       category?: string;
       status?: string;
     }
-  ): Promise<Observation[]> {
+  ): Promise<Array<Observation>> {
     const params = new URLSearchParams();
     filters?.severity?.forEach((s) => params.append("severity", s));
     if (filters?.document) {params.set("document", filters.document);}
     if (filters?.category) {params.set("category", filters.category);}
     if (filters?.status) {params.set("status", filters.status);}
     const qs = params.toString() ? `?${params.toString()}` : "";
-    return request<Observation[]>(
+    return request<Array<Observation>>(
       `/projects/${encodeURIComponent(pid)}/runs/${encodeURIComponent(runId)}/observations${qs}`
     );
   },
 
-  listPassedChecks(pid: string, runId: string): Promise<PassedCheck[]> {
-    return request<PassedCheck[]>(
+  listPassedChecks(pid: string, runId: string): Promise<Array<PassedCheck>> {
+    return request<Array<PassedCheck>>(
       `/projects/${encodeURIComponent(pid)}/runs/${encodeURIComponent(runId)}/passed`
     );
   },
@@ -202,8 +202,8 @@ export const api = {
     );
   },
 
-  getReviewHistory(pid: string, fingerprint: string): Promise<ReviewHistoryEntry[]> {
-    return request<ReviewHistoryEntry[]>(
+  getReviewHistory(pid: string, fingerprint: string): Promise<Array<ReviewHistoryEntry>> {
+    return request<Array<ReviewHistoryEntry>>(
       `/projects/${encodeURIComponent(pid)}/observations/${encodeURIComponent(fingerprint)}/history`
     );
   },
@@ -212,7 +212,7 @@ export const api = {
     pid: string,
     runId: string,
     format: "xlsx" | "pdf" | "json",
-    statuses?: ReviewStatus[]
+    statuses?: Array<ReviewStatus>
   ): string {
     const params = new URLSearchParams({ format });
     statuses?.forEach((s) => params.append("status", s));

@@ -20,7 +20,7 @@ interface DocumentsPageProps {
   onProjectRefresh: () => Promise<void>;
 }
 
-const DOC_CLASSES: DocClass[] = [
+const DOC_CLASSES: Array<DocClass> = [
   "schedule",
   "design_chapter",
   "traffic_report",
@@ -32,7 +32,7 @@ const DOC_CLASSES: DocClass[] = [
   "other",
 ];
 
-const RECORD_KINDS: RecordKind[] = [
+const RECORD_KINDS: Array<RecordKind> = [
   "project",
   "section",
   "chainage_control",
@@ -63,7 +63,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
   const [reextractingId, setReextractingId] = useState<string | null>(null);
 
-  const [records, setRecords] = useState<RecordItem[]>([]);
+  const [records, setRecords] = useState<Array<RecordItem>>([]);
   const [loadingRecords, setLoadingRecords] = useState(false);
   const [kindFilter, setKindFilter] = useState<string>("");
 
@@ -148,7 +148,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     setImporting(true);
     setImportError(null);
     try {
-      const parsed = JSON.parse(importJson) as RecordItem[] | { records: RecordItem[] };
+      const parsed = JSON.parse(importJson) as Array<RecordItem> | { records: Array<RecordItem> };
       const list = Array.isArray(parsed) ? parsed : parsed.records;
       if (!Array.isArray(list)) {
         throw new Error("Expected a JSON array of records or { records: [...] }");

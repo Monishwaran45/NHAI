@@ -30,14 +30,14 @@ interface WorkbenchPageProps {
   onProjectRefresh: () => Promise<void>;
 }
 
-const ALL_MODULES: { id: ValidationModule; label: string }[] = [
+const ALL_MODULES: Array<{ id: ValidationModule; label: string }> = [
   { id: "reconciliation", label: "Reconciliation" },
   { id: "arithmetic", label: "Arithmetic" },
   { id: "rules", label: "YAML Rules" },
   { id: "completeness", label: "Completeness" },
 ];
 
-const SEVERITIES: Severity[] = ["Critical", "Major", "Minor", "Advisory"];
+const SEVERITIES: Array<Severity> = ["Critical", "Major", "Minor", "Advisory"];
 
 export function WorkbenchPage({
   project,
@@ -50,7 +50,7 @@ export function WorkbenchPage({
   const [runningValidation, setRunningValidation] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
 
-  const [selectedModules, setSelectedModules] = useState<ValidationModule[]>([
+  const [selectedModules, setSelectedModules] = useState<Array<ValidationModule>>([
     "reconciliation",
     "arithmetic",
     "rules",

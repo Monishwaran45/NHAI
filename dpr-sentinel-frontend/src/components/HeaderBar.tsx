@@ -14,7 +14,7 @@ import type { ProjectSummary } from "../types/api";
 export type AppTab = "workbench" | "documents" | "rules";
 
 interface HeaderBarProps {
-  projects: ProjectSummary[];
+  projects: Array<ProjectSummary>;
   selectedProjectId: string | null;
   onSelectProject: (id: string) => void;
   onCreateProject: (name: string) => Promise<void>;

@@ -9,7 +9,6 @@ export default defineConfig({
     'quality/no-unsafe-dictionary-type': 'off',
     'react-hooks/exhaustive-deps': 'off',
     'react/set-state-in-effect': 'off',
-    'typescript/array-type': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-misused-promises': 'off',
     'typescript/no-non-null-assertion': 'off',

@@ -57,9 +57,9 @@ export interface Provenance {
   table?: string | null;
   row?: number | null;
   column?: string | null;
-  bbox?: number[] | null;
+  bbox?: Array<number> | null;
   raw_text?: string | null;
-  char_span?: number[] | null;
+  char_span?: Array<number> | null;
   method: string;
   confidence: number;
 }
@@ -73,7 +73,7 @@ export interface Evidence {
   page?: number | null;
   table?: string | null;
   row?: number | null;
-  bbox?: number[] | null;
+  bbox?: Array<number> | null;
   raw_text?: string | null;
   confidence: number;
 }
@@ -85,7 +85,7 @@ export interface Observation {
   severity: Severity;
   category: Category;
   statement: string;
-  evidence: Evidence[];
+  evidence: Array<Evidence>;
   requirement?: string | null;
   suggested_action: string;
   confidence: number;
@@ -95,7 +95,7 @@ export interface Observation {
   reviewed_at?: string | null;
   expert_confirmation: boolean;
   severity_basis?: string | null;
-  notes: string[];
+  notes: Array<string>;
   machine_generated_notice: string;
 }
 
@@ -103,7 +103,7 @@ export interface PassedCheck {
   check_id: string;
   category: Category;
   statement: string;
-  evidence: Evidence[];
+  evidence: Array<Evidence>;
 }
 
 export interface RunSummary {
@@ -120,8 +120,8 @@ export interface RunResult {
   created_at: string;
   input_hash: string;
   rules_version: string;
-  observations: Observation[];
-  passed_checks: PassedCheck[];
+  observations: Array<Observation>;
+  passed_checks: Array<PassedCheck>;
   summary: RunSummary;
   notice: string;
 }
@@ -149,8 +149,8 @@ export interface DocumentItem {
 
 export interface ProjectDetail extends ProjectSummary {
   meta: Record<string, unknown>;
-  documents: DocumentItem[];
-  runs: RunListItem[];
+  documents: Array<DocumentItem>;
+  runs: Array<RunListItem>;
 }
 
 export interface DocumentUploadResult {
@@ -178,7 +178,7 @@ export interface PageContent {
   text: string;
   has_text_layer: number | boolean;
   ocr: number | boolean;
-  words: WordBox[];
+  words: Array<WordBox>;
 }
 
 export interface RecordItem {
@@ -225,7 +225,7 @@ export interface RuleItem {
 
 export interface RulesResponse {
   version: string;
-  rules: RuleItem[];
+  rules: Array<RuleItem>;
 }
 
 export interface HealthResponse {

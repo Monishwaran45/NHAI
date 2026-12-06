@@ -10,7 +10,7 @@ import type { ProjectDetail, ProjectSummary } from "./types/api";
 const OFFICER_STORAGE_KEY = "dpr_sentinel_officer";
 
 export function App() {
-  const [projects, setProjects] = useState<ProjectSummary[]>([]);
+  const [projects, setProjects] = useState<Array<ProjectSummary>>([]);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [projectDetail, setProjectDetail] = useState<ProjectDetail | null>(null);
   const [activeTab, setActiveTab] = useState<AppTab>("workbench");
