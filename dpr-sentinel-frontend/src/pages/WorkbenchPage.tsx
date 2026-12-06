@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   Download,
@@ -65,33 +65,40 @@ export function WorkbenchPage({
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
 
+  const loadedRunKeyRef = useRef<string | null>(null);
+
   useEffect(() => {
     if (!project) {
       setRunResult(null);
       setSelectedRunId(null);
       setSelectedFingerprint(null);
+      loadedRunKeyRef.current = null;
       return;
     }
     setSelectedRunId((prev) =>
       prev && project.runs.some((r) => r.id === prev) ? prev : project.runs[0]?.id ?? null
     );
-  }, [project?.id, project?.runs]);
+  }, [project]);
+
+  const projectId = project?.id ?? null;
 
   useEffect(() => {
-    if (!project || !selectedRunId) {
+    if (!projectId || !selectedRunId) {
       setRunResult(null);
       return;
     }
-    if (runResult?.run_id === selectedRunId && runResult.project_id === project.id) {
+    const runKey = `${projectId}:${selectedRunId}`;
+    if (loadedRunKeyRef.current === runKey) {
       return;
     }
     let cancelled = false;
     setLoadingRun(true);
     setRunError(null);
     api
-      .getRun(project.id, selectedRunId)
+      .getRun(projectId, selectedRunId)
       .then((res) => {
         if (!cancelled) {
+          loadedRunKeyRef.current = runKey;
           setRunResult(res);
           setSelectedFingerprint((prev) => {
             if (prev && res.observations.some((o) => o.fingerprint === prev)) {
@@ -112,7 +119,7 @@ export function WorkbenchPage({
     return () => {
       cancelled = true;
     };
-  }, [project?.id, selectedRunId]);
+  }, [projectId, selectedRunId]);
 
   const filteredObservations = useMemo(() => {
     if (!runResult) {return [];}
@@ -160,6 +167,7 @@ export function WorkbenchPage({
       const modules =
         selectedModules.length === ALL_MODULES.length ? undefined : selectedModules;
       const created = await api.createRun(project.id, modules);
+      loadedRunKeyRef.current = `${created.project_id}:${created.run_id}`;
       setRunResult(created);
       setSelectedRunId(created.run_id);
       setSelectedFingerprint(created.observations[0]?.fingerprint ?? null);

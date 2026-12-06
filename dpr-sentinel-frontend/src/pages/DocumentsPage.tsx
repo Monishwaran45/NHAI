@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Database,
   Download,
@@ -73,8 +73,11 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
 
-  async function fetchRecords() {
-    if (!project) {return;}
+  const fetchRecords = useCallback(async () => {
+    if (!project) {
+      setRecords([]);
+      return;
+    }
     setLoadingRecords(true);
     try {
       const list = await api.listRecords(project.id);
@@ -84,11 +87,11 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     } finally {
       setLoadingRecords(false);
     }
-  }
+  }, [project]);
 
   useEffect(() => {
     void fetchRecords();
-  }, [project?.id]);
+  }, [fetchRecords]);
 
   const recordCountsByKind = useMemo(() => {
     const map: Record<string, number> = {};
