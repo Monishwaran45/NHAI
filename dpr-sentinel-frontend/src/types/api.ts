@@ -158,7 +158,10 @@ export interface DocumentUploadResult {
   filename: string;
   doc_class: string;
   ingestion: Record<string, unknown>;
-  extraction: Record<string, unknown>;
+  extraction: {
+    records?: number;
+    [key: string]: unknown;
+  };
 }
 
 export interface WordBox {

@@ -77,7 +77,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     if (!project) return;
     setLoadingRecords(true);
     try {
-      const list = await api.listRecords(project.id, kindFilter || undefined);
+      const list = await api.listRecords(project.id);
       setRecords(list);
     } catch {
       setRecords([]);
@@ -88,7 +88,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
   useEffect(() => {
     fetchRecords();
-  }, [project?.id, kindFilter]);
+  }, [project?.id]);
 
   const recordCountsByKind = useMemo(() => {
     const map: Record<string, number> = {};
@@ -97,6 +97,11 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     }
     return map;
   }, [records]);
+
+  const filteredRecords = useMemo(() => {
+    if (!kindFilter) return records;
+    return records.filter((r) => r.kind === kindFilter);
+  }, [records, kindFilter]);
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -111,11 +116,10 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
       });
       setUploadMessage(
         `Uploaded ${res.filename} (${res.doc_class}) — extracted ${
-          (res.extraction as { records?: number }).records ?? "canonical"
+          res.extraction.records ?? "canonical"
         } records.`
       );
-      await onProjectRefresh();
-      await fetchRecords();
+      await Promise.all([onProjectRefresh(), fetchRecords()]);
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : "Upload failed");
     } finally {
@@ -130,8 +134,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     setUploadError(null);
     try {
       await api.reextractDocument(project.id, did, newClass);
-      await onProjectRefresh();
-      await fetchRecords();
+      await Promise.all([onProjectRefresh(), fetchRecords()]);
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : "Re-extraction failed");
     } finally {
@@ -319,7 +322,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Canonical Extracted Records ({records.length})
+              Canonical Extracted Records ({filteredRecords.length})
             </h2>
             <p className="text-xs text-slate-500">
               Normalized facts stored in SQLite with per-field provenance.
@@ -342,7 +345,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
         {loadingRecords ? (
           <div className="p-6 text-center text-xs text-slate-500">Loading records...</div>
-        ) : records.length === 0 ? (
+        ) : filteredRecords.length === 0 ? (
           <div className="p-6 text-center text-xs text-slate-500">
             No canonical records found for this filter.
           </div>
@@ -358,7 +361,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {records.map((rec, idx) => (
+                {filteredRecords.map((rec, idx) => (
                   <tr key={rec.id ?? idx} className="hover:bg-slate-50/60 align-top">
                     <td className="px-4 py-2.5 font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">
                       {rec.kind}

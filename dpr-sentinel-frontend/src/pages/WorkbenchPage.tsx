@@ -72,13 +72,17 @@ export function WorkbenchPage({
       setSelectedFingerprint(null);
       return;
     }
-    const latestId = project.runs[0]?.id ?? null;
-    setSelectedRunId(latestId);
-  }, [project?.id, project?.runs.length]);
+    setSelectedRunId((prev) =>
+      prev && project.runs.some((r) => r.id === prev) ? prev : project.runs[0]?.id ?? null
+    );
+  }, [project?.id, project?.runs]);
 
   useEffect(() => {
     if (!project || !selectedRunId) {
       setRunResult(null);
+      return;
+    }
+    if (runResult?.run_id === selectedRunId && runResult.project_id === project.id) {
       return;
     }
     let cancelled = false;
