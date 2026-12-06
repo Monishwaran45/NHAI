@@ -7,7 +7,6 @@ export default defineConfig({
   ignorePatterns: cloudflare.ignorePatterns,
   rules: {
     'curly': 'off',
-    'import/consistent-type-specifier-style': 'off',
     'quality/no-unsafe-dictionary-type': 'off',
     'react-hooks/exhaustive-deps': 'off',
     'react/set-state-in-effect': 'off',

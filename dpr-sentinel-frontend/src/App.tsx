@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api/client";
-import { HeaderBar, type AppTab } from "./components/HeaderBar";
+import { HeaderBar } from './components/HeaderBar';
+import type { AppTab } from './components/HeaderBar';
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { RulesPage } from "./pages/RulesPage";
 import { WorkbenchPage } from "./pages/WorkbenchPage";
