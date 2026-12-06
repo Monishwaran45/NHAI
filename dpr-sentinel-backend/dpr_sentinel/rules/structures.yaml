@@ -1,8 +1,9 @@
-# Structure rules (IRC:5 / IRC:SP:13).
+# Structure rules.
+# STATUS: draft - thresholds to be confirmed against the adopted code / NHAI practice.
 rules:
   - id: R-STR-01
     title: Bridge classification consistent with total length
-    status: confirmed
+    status: draft
     applies_to: structure
     when: "type in ['minor_bridge', 'major_bridge'] and total_length_m is not None"
     assert: "type == expected_type"
@@ -14,6 +15,6 @@ rules:
     subject: "{structure_id}@{design_ch_m}"
     evidence_fields: [structure_id, design_ch_m, type, span_arrangement, total_length_m]
     severity: Major
-    requirement: "IRC:5 Cl. 101.2 / IRC:SP:13 — Classification of bridges by total length (<=6 m culvert, 6-60 m minor, >60 m major)"
+    requirement: "Classification of bridges by total length (IRC:SP:13 / IRC:5) [clause to be confirmed]"
     message: "Structure {structure_id} at Ch. {design_ch} is classified as {type} but its total length of {total_length_m} m corresponds to {expected_type}."
     suggested_action: "Correct the classification or the length; check that the structure summary counts and the design standards applied follow the corrected class."

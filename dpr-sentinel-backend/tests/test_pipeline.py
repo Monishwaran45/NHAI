@@ -58,8 +58,9 @@ def test_ordering_by_severity(records):
     assert ranks == sorted(ranks)
 
 
-def test_every_observation_starts_pending_review(records):
+def test_every_observation_marked_machine_generated(records):
     run = run_validation(records, "p")
+    assert all(o.machine_generated_notice.startswith("Machine-generated") for o in run.observations)
     assert all(o.status.value == "pending_review" for o in run.observations)
 
 

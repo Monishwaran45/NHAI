@@ -20,7 +20,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 
-DISCLAIMER = ""
+DISCLAIMER = "Machine-generated, pending officer review."
 
 
 class Provenance(BaseModel):

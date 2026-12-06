@@ -1,9 +1,8 @@
-"""Canonical store on SQLite (stdlib) or PostgreSQL (psycopg / psycopg2).
+"""Canonical store on SQLite (stdlib). Every record keeps its provenance.
 
-The schema is plain SQL so it runs on SQLite for local/demo use and on
-PostgreSQL when ``DPR_DB_PATH`` is a ``postgresql://`` or ``postgres://`` DSN.
-Reviews are keyed by the observation fingerprint, so an officer's decision
-survives a re-run on the same project.
+The schema is deliberately plain SQL so it ports to PostgreSQL unchanged
+(JSON columns become JSONB). Reviews are keyed by the observation fingerprint,
+so an officer's decision survives a re-run on the same project.
 """
 from __future__ import annotations
 
@@ -57,89 +56,16 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _is_postgres_dsn(target: str) -> bool:
-    return target.startswith(("postgresql://", "postgres://"))
-
-
-class _PgCursor:
-    def __init__(self, cur):
-        self._cur = cur
-
-    @property
-    def rowcount(self) -> int:
-        return self._cur.rowcount
-
-    def _to_dict(self, row):
-        if row is None or isinstance(row, dict):
-            return row
-        cols = [d[0] for d in self._cur.description]
-        return dict(zip(cols, row))
-
-    def fetchone(self):
-        return self._to_dict(self._cur.fetchone())
-
-    def __iter__(self):
-        for row in self._cur:
-            yield self._to_dict(row)
-
-
-class _PgConn:
-    """Thin DB-API 2.0 adapter so Store's '?' queries run on PostgreSQL."""
-
-    def __init__(self, dsn: str):
-        try:
-            import psycopg  # type: ignore
-            self._conn = psycopg.connect(dsn)
-        except ImportError:
-            try:
-                import psycopg2  # type: ignore
-                self._conn = psycopg2.connect(dsn)
-            except ImportError as exc:
-                raise RuntimeError("PostgreSQL support requires psycopg or psycopg2") from exc
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc, tb):
-        if exc_type:
-            self._conn.rollback()
-        else:
-            self._conn.commit()
-
-    def execute(self, sql: str, params=()):
-        cur = self._conn.cursor()
-        cur.execute(sql.replace("?", "%s"), params)
-        return _PgCursor(cur)
-
-    def executemany(self, sql: str, seq):
-        cur = self._conn.cursor()
-        cur.executemany(sql.replace("?", "%s"), seq)
-        return _PgCursor(cur)
-
-    def init_schema(self, schema: str) -> None:
-        pg_schema = schema.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY")
-        with self:
-            for stmt in pg_schema.split(";"):
-                s = stmt.strip()
-                if s:
-                    self.execute(s)
-
-
 class Store:
     def __init__(self, path: str | Path = ":memory:"):
         self.path = str(path)
+        if self.path != ":memory:":
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
-        self.backend = "postgres" if _is_postgres_dsn(self.path) else "sqlite"
-        if self.backend == "postgres":
-            self.conn = _PgConn(self.path)
-            self.conn.init_schema(SCHEMA)
-        else:
-            if self.path != ":memory:":
-                Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-            self.conn = sqlite3.connect(self.path, check_same_thread=False)
-            self.conn.row_factory = sqlite3.Row
-            self.conn.execute("PRAGMA foreign_keys = ON")
-            self.conn.executescript(SCHEMA)
+        self.conn = sqlite3.connect(self.path, check_same_thread=False)
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA foreign_keys = ON")
+        self.conn.executescript(SCHEMA)
 
     # ---------------------------------------------------------------- projects
     def create_project(self, name: str, meta: Optional[dict] = None, project_id: Optional[str] = None) -> str:
@@ -167,9 +93,7 @@ class Store:
     def add_pages(self, document_id: str, pages: Iterable[dict]) -> None:
         with self._lock, self.conn:
             self.conn.executemany(
-                "INSERT INTO pages VALUES (?,?,?,?,?,?) "
-                "ON CONFLICT(document_id, page) DO UPDATE SET "
-                "text=excluded.text, has_text_layer=excluded.has_text_layer, ocr=excluded.ocr, words=excluded.words",
+                "INSERT OR REPLACE INTO pages VALUES (?,?,?,?,?,?)",
                 [(document_id, p["page"], p.get("text", ""), int(p.get("has_text_layer", True)),
                   int(p.get("ocr", False)), json.dumps(p.get("words", []))) for p in pages])
 
@@ -204,13 +128,7 @@ class Store:
                          json.dumps({k: v.model_dump() for k, v in r.field_provenance.items()}),
                          r.confidence, _now()))
         with self._lock, self.conn:
-            self.conn.executemany(
-                "INSERT INTO records VALUES (?,?,?,?,?,?,?,?,?) "
-                "ON CONFLICT(id) DO UPDATE SET "
-                "project_id=excluded.project_id, document_id=excluded.document_id, kind=excluded.kind, "
-                "data=excluded.data, provenance=excluded.provenance, field_provenance=excluded.field_provenance, "
-                "confidence=excluded.confidence, created_at=excluded.created_at",
-                rows)
+            self.conn.executemany("INSERT OR REPLACE INTO records VALUES (?,?,?,?,?,?,?,?,?)", rows)
         return ids
 
     def get_records(self, project_id: str, kind: Optional[RecordKind | str] = None) -> list[Record]:
@@ -257,11 +175,8 @@ class Store:
                    officer: Optional[str]) -> dict[str, Any]:
         at = _now()
         with self._lock, self.conn:
-            self.conn.execute(
-                "INSERT INTO reviews VALUES (?,?,?,?,?,?) "
-                "ON CONFLICT(project_id, fingerprint) DO UPDATE SET "
-                "status=excluded.status, remarks=excluded.remarks, officer=excluded.officer, updated_at=excluded.updated_at",
-                (project_id, fingerprint, status.value, remarks, officer, at))
+            self.conn.execute("INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?,?)",
+                              (project_id, fingerprint, status.value, remarks, officer, at))
             self.conn.execute("INSERT INTO review_log (project_id, fingerprint, status, remarks, officer, at) "
                               "VALUES (?,?,?,?,?,?)", (project_id, fingerprint, status.value, remarks, officer, at))
         return {"fingerprint": fingerprint, "status": status.value, "remarks": remarks, "officer": officer,

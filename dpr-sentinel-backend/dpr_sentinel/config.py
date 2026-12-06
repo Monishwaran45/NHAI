@@ -25,8 +25,6 @@ class Settings:
     llm_endpoint: str = field(default_factory=lambda: _env("LLM_ENDPOINT", "http://127.0.0.1:11434/api/generate"))
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "qwen2.5:7b-instruct"))
     low_confidence_threshold: float = field(default_factory=lambda: float(_env("LOW_CONFIDENCE", "0.7")))
-    api_key: str = field(default_factory=lambda: _env("API_KEY", ""))
-    allowed_review_roles: tuple[str, ...] = ("officer", "reviewer", "admin")
 
     def ensure_dirs(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)
