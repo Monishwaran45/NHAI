@@ -101,7 +101,7 @@ export function WorkbenchPage({
           });
         }
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (!cancelled) {
           setRunError(error instanceof Error ? error.message : "Failed to load run");
         }

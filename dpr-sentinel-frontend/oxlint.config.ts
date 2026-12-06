@@ -12,7 +12,6 @@ export default defineConfig({
     'typescript/no-floating-promises': 'off',
     'typescript/no-misused-promises': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
-    'typescript/use-unknown-in-catch-callback-variable': 'off',
   },
   overrides: [
     {

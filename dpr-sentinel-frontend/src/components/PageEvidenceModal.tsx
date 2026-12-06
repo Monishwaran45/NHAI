@@ -48,7 +48,7 @@ export function PageEvidenceModal({ evidence, onClose }: PageEvidenceModalProps)
       .then((res) => {
         if (!cancelled) {setPageData(res);}
       })
-      .catch((error_) => {
+      .catch((error_: unknown) => {
         if (!cancelled) {
           setError(error_ instanceof Error ? error_.message : "Failed to load page text");
         }
