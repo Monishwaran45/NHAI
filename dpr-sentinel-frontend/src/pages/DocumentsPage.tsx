@@ -74,7 +74,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   const [importError, setImportError] = useState<string | null>(null);
 
   async function fetchRecords() {
-    if (!project) return;
+    if (!project) {return;}
     setLoadingRecords(true);
     try {
       const list = await api.listRecords(project.id);
@@ -99,13 +99,13 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   }, [records]);
 
   const filteredRecords = useMemo(() => {
-    if (!kindFilter) return records;
+    if (!kindFilter) {return records;}
     return records.filter((r) => r.kind === kindFilter);
   }, [records, kindFilter]);
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file || !project) return;
+    if (!file || !project) {return;}
     setUploading(true);
     setUploadMessage(null);
     setUploadError(null);
@@ -129,7 +129,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
   }
 
   async function handleReextract(did: string, newClass: string) {
-    if (!project) return;
+    if (!project) {return;}
     setReextractingId(did);
     setUploadError(null);
     try {
@@ -144,7 +144,7 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
   async function handleImportJson(e: React.FormEvent) {
     e.preventDefault();
-    if (!project) return;
+    if (!project) {return;}
     setImporting(true);
     setImportError(null);
     try {

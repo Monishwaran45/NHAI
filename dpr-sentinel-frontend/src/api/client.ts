@@ -49,7 +49,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       }
     } catch {
       const text = await res.text().catch(() => "");
-      if (text) detail = text;
+      if (text) {detail = text;}
     }
     throw new ApiError(res.status, detail);
   }
@@ -168,9 +168,9 @@ export const api = {
   ): Promise<Observation[]> {
     const params = new URLSearchParams();
     filters?.severity?.forEach((s) => params.append("severity", s));
-    if (filters?.document) params.set("document", filters.document);
-    if (filters?.category) params.set("category", filters.category);
-    if (filters?.status) params.set("status", filters.status);
+    if (filters?.document) {params.set("document", filters.document);}
+    if (filters?.category) {params.set("category", filters.category);}
+    if (filters?.status) {params.set("status", filters.status);}
     const qs = params.toString() ? `?${params.toString()}` : "";
     return request<Observation[]>(
       `/projects/${encodeURIComponent(pid)}/runs/${encodeURIComponent(runId)}/observations${qs}`

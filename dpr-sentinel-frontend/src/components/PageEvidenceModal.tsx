@@ -46,7 +46,7 @@ export function PageEvidenceModal({ evidence, onClose }: PageEvidenceModalProps)
     api
       .getDocumentPage(evidence.document_id, evidence.page)
       .then((res) => {
-        if (!cancelled) setPageData(res);
+        if (!cancelled) {setPageData(res);}
       })
       .catch((error_) => {
         if (!cancelled) {
@@ -54,14 +54,14 @@ export function PageEvidenceModal({ evidence, onClose }: PageEvidenceModalProps)
         }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {setLoading(false);}
       });
     return () => {
       cancelled = true;
     };
   }, [evidence]);
 
-  if (!evidence) return null;
+  if (!evidence) {return null;}
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">

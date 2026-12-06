@@ -107,7 +107,7 @@ export function WorkbenchPage({
         }
       })
       .finally(() => {
-        if (!cancelled) setLoadingRun(false);
+        if (!cancelled) {setLoadingRun(false);}
       });
     return () => {
       cancelled = true;
@@ -115,22 +115,22 @@ export function WorkbenchPage({
   }, [project?.id, selectedRunId]);
 
   const filteredObservations = useMemo(() => {
-    if (!runResult) return [];
+    if (!runResult) {return [];}
     const q = searchQuery.trim().toLowerCase();
     return runResult.observations.filter((o) => {
-      if (severityFilter && o.severity !== severityFilter) return false;
-      if (categoryFilter && o.category !== categoryFilter) return false;
-      if (statusFilter && o.status !== statusFilter) return false;
+      if (severityFilter && o.severity !== severityFilter) {return false;}
+      if (categoryFilter && o.category !== categoryFilter) {return false;}
+      if (statusFilter && o.status !== statusFilter) {return false;}
       if (q) {
         const hay = `${o.id} ${o.check_id} ${o.statement} ${o.requirement ?? ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (!hay.includes(q)) {return false;}
       }
       return true;
     });
   }, [runResult, severityFilter, categoryFilter, statusFilter, searchQuery]);
 
   const selectedObservation = useMemo(() => {
-    if (!runResult || !selectedFingerprint) return null;
+    if (!runResult || !selectedFingerprint) {return null;}
     return runResult.observations.find((o) => o.fingerprint === selectedFingerprint) ?? null;
   }, [runResult, selectedFingerprint]);
 
@@ -148,12 +148,12 @@ export function WorkbenchPage({
   }, [runResult]);
 
   const reviewedCount = useMemo(() => {
-    if (!runResult) return 0;
+    if (!runResult) {return 0;}
     return runResult.observations.filter((o) => o.status !== "pending_review").length;
   }, [runResult]);
 
   async function handleRunValidation() {
-    if (!project) return;
+    if (!project) {return;}
     setRunningValidation(true);
     setRunError(null);
     try {
@@ -177,7 +177,7 @@ export function WorkbenchPage({
     remarks: string | null
   ) {
     setRunResult((prev) => {
-      if (!prev) return prev;
+      if (!prev) {return prev;}
       return {
         ...prev,
         observations: prev.observations.map((o) =>

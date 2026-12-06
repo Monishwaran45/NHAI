@@ -46,7 +46,7 @@ export function HeaderBar({
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = newProjectName.trim();
-    if (!trimmed) return;
+    if (!trimmed) {return;}
     setCreating(true);
     setCreateError(null);
     try {

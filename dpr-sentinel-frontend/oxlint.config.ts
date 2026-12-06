@@ -6,7 +6,6 @@ export default defineConfig({
   env: cloudflare.env,
   ignorePatterns: cloudflare.ignorePatterns,
   rules: {
-    'curly': 'off',
     'quality/no-unsafe-dictionary-type': 'off',
     'react-hooks/exhaustive-deps': 'off',
     'react/set-state-in-effect': 'off',

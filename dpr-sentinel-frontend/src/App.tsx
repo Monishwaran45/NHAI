@@ -31,8 +31,8 @@ export function App() {
     const list = await api.listProjects();
     setProjects(list);
     setSelectedProjectId((prev) => {
-      if (preferredId && list.some((p) => p.id === preferredId)) return preferredId;
-      if (prev && list.some((p) => p.id === prev)) return prev;
+      if (preferredId && list.some((p) => p.id === preferredId)) {return preferredId;}
+      if (prev && list.some((p) => p.id === prev)) {return prev;}
       return list[0]?.id ?? null;
     });
   }, []);
@@ -55,7 +55,7 @@ export function App() {
       .health()
       .then((res) => {
         setApiHealthy(res.status === "ok");
-        if (res.notice) setNoticeText(res.notice);
+        if (res.notice) {setNoticeText(res.notice);}
       })
       .catch(() => {
         setApiHealthy(false);

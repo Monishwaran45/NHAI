@@ -55,13 +55,13 @@ export function ObservationDetail({
     api
       .getReviewHistory(projectId, observation.fingerprint)
       .then((rows) => {
-        if (!cancelled) setHistory(rows);
+        if (!cancelled) {setHistory(rows);}
       })
       .catch(() => {
-        if (!cancelled) setHistory([]);
+        if (!cancelled) {setHistory([]);}
       })
       .finally(() => {
-        if (!cancelled) setLoadingHistory(false);
+        if (!cancelled) {setLoadingHistory(false);}
       });
     return () => {
       cancelled = true;
@@ -82,7 +82,7 @@ export function ObservationDetail({
   }
 
   async function handleReview(status: ReviewStatus) {
-    if (!observation) return;
+    if (!observation) {return;}
     const trimmedRemarks = remarks.trim();
     if (status === "rejected" && !trimmedRemarks) {
       setError("A rejection must carry the officer's remarks.");

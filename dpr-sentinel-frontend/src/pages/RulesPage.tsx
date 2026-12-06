@@ -16,7 +16,7 @@ export function RulesPage() {
     api
       .listRules()
       .then((res) => {
-        if (!cancelled) setData(res);
+        if (!cancelled) {setData(res);}
       })
       .catch((error_) => {
         if (!cancelled) {
@@ -24,7 +24,7 @@ export function RulesPage() {
         }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {setLoading(false);}
       });
     return () => {
       cancelled = true;
@@ -32,9 +32,9 @@ export function RulesPage() {
   }, []);
 
   const filteredRules = useMemo(() => {
-    if (!data) return [];
+    if (!data) {return [];}
     const q = query.trim().toLowerCase();
-    if (!q) return data.rules;
+    if (!q) {return data.rules;}
     return data.rules.filter((r) =>
       `${r.id} ${r.title} ${r.applies_to} ${r.requirement ?? ""}`.toLowerCase().includes(q)
     );
