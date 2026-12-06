@@ -1,13 +1,50 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --gov-navy: #0b2447;
+    --gov-navy-hover: #143666;
+    --gov-saffron: #ff9933;
+    --gov-green: #138808;
+    --surface-canvas: #f4f6f9;
+    --surface-card: #ffffff;
+    --border-hairline: #dce3ec;
+    --shadow-card: 0 1px 2px rgba(11, 36, 71, 0.05);
+    --shadow-modal: 0 16px 40px rgba(11, 36, 71, 0.2);
+  }
+
   body {
+    background-color: var(--surface-canvas);
+    color: #0f172a;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-elevated {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-modal);
+}
+
+.overscroll-contain {
+  overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

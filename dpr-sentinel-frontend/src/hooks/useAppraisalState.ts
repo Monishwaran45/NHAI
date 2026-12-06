@@ -117,12 +117,13 @@ export function useAppraisalState(gateway: SentinelGateway = api): AppraisalStat
   }, [gateway, refreshProjects]);
 
   useEffect(() => {
+    setSelectedRunId(null);
+    setRunResult(null);
+    setRunError(null);
+    loadedRunKeyRef.current = null;
     if (!selectedProjectId) {
       setProjectDetail(null);
       setRecords([]);
-      setSelectedRunId(null);
-      setRunResult(null);
-      loadedRunKeyRef.current = null;
       return;
     }
     void refreshProjectData(selectedProjectId);
@@ -131,6 +132,7 @@ export function useAppraisalState(gateway: SentinelGateway = api): AppraisalStat
   useEffect(() => {
     if (!selectedProjectId || !selectedRunId) {
       setRunResult(null);
+      setRunError(null);
       return;
     }
     const runKey = `${selectedProjectId}:${selectedRunId}`;

@@ -162,26 +162,27 @@ export function DocumentsPage({
 
   if (!project) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-xs text-slate-500">
+      <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center text-xs text-slate-500">
         Select or create a project first to upload DPR documents and inspect canonical records.
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-5">
+      {/* Official Upload & Import Bar */}
+      <div className="rounded-lg border border-slate-300 border-t-2 border-t-[#0b2447] bg-white p-5 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Upload DPR Document</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-sm font-bold text-[#0b2447]">Upload DPR Document</h2>
+            <p className="mt-0.5 text-xs text-slate-500">
               Supports PDF, XLSX, XLSM, CSV, and TXT. Tables and text facts are extracted with field-level provenance.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0b2447] hover:bg-slate-100 cursor-pointer transition-colors"
           >
             <Database className="h-3.5 w-3.5" />
             Import Canonical JSON
@@ -189,7 +190,7 @@ export function DocumentsPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0b2447] px-4 py-2 text-xs font-semibold text-white hover:bg-[#143666] active:scale-[0.98] transition-[background-color,transform] duration-150">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? "Ingesting & Extracting..." : "Select File to Upload"}
             <input
@@ -202,14 +203,14 @@ export function DocumentsPage({
           </label>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="doc-class-select" className="text-xs text-slate-600">
+            <label htmlFor="doc-class-select" className="text-xs font-medium text-slate-600">
               Class override:
             </label>
             <select
               id="doc-class-select"
               value={docClass}
               onChange={(e) => setDocClass(e.target.value)}
-              className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800"
+              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#0b2447] focus:outline-none"
             >
               <option value="">Auto-detect</option>
               {DOC_CLASSES.map((c) => (
@@ -220,43 +221,44 @@ export function DocumentsPage({
             </select>
           </div>
 
-          <label className="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
             <input
               type="checkbox"
               checked={useLlm}
               onChange={(e) => setUseLlm(e.target.checked)}
-              className="rounded border-slate-300 text-slate-900"
+              className="rounded border-slate-300 text-[#0b2447] focus:ring-[#0b2447]"
             />
             Use local LLM fallback (Ollama)
           </label>
         </div>
 
         {uploadMessage && (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+          <div className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
             {uploadMessage}
           </div>
         )}
         {uploadError && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
             {uploadError}
           </div>
         )}
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-slate-900">
+      {/* Ingested Documents Register */}
+      <div className="rounded-lg border border-slate-300 bg-white shadow-xs overflow-hidden">
+        <div className="border-b border-slate-200 bg-slate-50 px-5 py-3">
+          <h2 className="text-xs font-bold uppercase tracking-wide text-[#0b2447]">
             Ingested Documents ({project.documents.length})
           </h2>
         </div>
         {project.documents.length === 0 ? (
-          <div className="p-6 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-slate-500">
             No documents uploaded to this project yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-slate-200 bg-[#0b2447] text-[11px] uppercase tracking-wider text-white">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Filename</th>
                   <th className="px-4 py-2.5 font-semibold">Document Class</th>
@@ -265,11 +267,11 @@ export function DocumentsPage({
                   <th className="px-4 py-2.5 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200">
                 {project.documents.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-slate-50/60">
+                  <tr key={doc.id} className="hover:bg-slate-50">
                     <td className="px-4 py-2.5 font-medium text-slate-900 flex items-center gap-2">
-                      <FileSpreadsheet className="h-4 w-4 text-slate-400" />
+                      <FileSpreadsheet className="h-4 w-4 text-[#0b2447]" />
                       {doc.filename}
                     </td>
                     <td className="px-4 py-2.5">
@@ -299,7 +301,7 @@ export function DocumentsPage({
                         href={api.documentFileUrl(doc.id)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                        className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#0b2447] hover:bg-slate-100"
                       >
                         <Download className="h-3 w-3" />
                         File
@@ -313,13 +315,14 @@ export function DocumentsPage({
         )}
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+      {/* Canonical Extracted Records Register */}
+      <div className="rounded-lg border border-slate-300 bg-white shadow-xs overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-xs font-bold uppercase tracking-wide text-[#0b2447]">
               Canonical Extracted Records ({filteredRecords.length})
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-[11px] text-slate-500">
               Normalized facts stored in SQLite with per-field provenance.
             </p>
           </div>
@@ -327,7 +330,7 @@ export function DocumentsPage({
             value={kindFilter}
             onChange={(e) => setKindFilter(e.target.value)}
             aria-label="Filter records by kind"
-            className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800"
+            className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#0b2447] focus:outline-none"
           >
             <option value="">All Record Kinds ({records.length})</option>
             {RECORD_KINDS.map((k) => (
@@ -345,9 +348,9 @@ export function DocumentsPage({
             No canonical records found for this filter.
           </div>
         ) : (
-          <div className="max-h-[460px] overflow-auto">
+          <div className="max-h-[460px] overflow-auto overscroll-contain">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+              <thead className="sticky top-0 bg-[#0b2447] text-[11px] uppercase tracking-wider text-white">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Kind</th>
                   <th className="px-4 py-2.5 font-semibold">Data</th>
@@ -355,10 +358,10 @@ export function DocumentsPage({
                   <th className="px-4 py-2.5 font-semibold">Confidence</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200">
                 {filteredRecords.map((rec, idx) => (
-                  <tr key={rec.id ?? idx} className="hover:bg-slate-50/60 align-top">
-                    <td className="px-4 py-2.5 font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">
+                  <tr key={rec.id ?? idx} className="hover:bg-slate-50 align-top">
+                    <td className="px-4 py-2.5 font-mono text-[11px] font-semibold text-[#0b2447] whitespace-nowrap">
                       {rec.kind}
                     </td>
                     <td className="px-4 py-2.5 font-mono text-[11px] text-slate-700">
@@ -366,7 +369,7 @@ export function DocumentsPage({
                         {JSON.stringify(rec.data)}
                       </div>
                     </td>
-                    <td className="px-4 py-2.5 text-[11px] text-slate-500 whitespace-nowrap">
+                    <td className="px-4 py-2.5 text-[11px] text-slate-600 whitespace-nowrap">
                       {rec.provenance?.document_name ?? "manual"}
                       {rec.provenance?.page ? ` p.${rec.provenance.page}` : ""}
                       {rec.provenance?.table ? ` (${rec.provenance.table})` : ""}
@@ -383,10 +386,10 @@ export function DocumentsPage({
       </div>
 
       {showImportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-          <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-5 shadow-xl">
-            <h3 className="text-base font-semibold text-slate-900">Import Canonical Records (JSON)</h3>
-            <p className="mt-1 text-xs text-slate-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b2447]/60 backdrop-blur-xs p-4 overscroll-contain">
+          <div className="surface-elevated w-full max-w-2xl rounded-xl p-6">
+            <h3 className="text-base font-bold text-[#0b2447]">Import Canonical Records (JSON)</h3>
+            <p className="mt-1 text-xs text-slate-600">
               Paste canonical records JSON (such as <code>tests/fixtures/nh753b_reconstructed.json</code>).
             </p>
             <form onSubmit={handleImportJson} className="mt-3 space-y-3">
@@ -396,19 +399,19 @@ export function DocumentsPage({
                 value={importJson}
                 onChange={(e) => setImportJson(e.target.value)}
                 placeholder='[{"kind": "structure", "data": {...}}]'
-                className="w-full rounded-lg border border-slate-300 p-3 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 focus:border-[#0b2447] focus:outline-none focus:ring-2 focus:ring-[#0b2447]/15"
               />
               <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={replaceRecords}
                   onChange={(e) => setReplaceRecords(e.target.checked)}
-                  className="rounded border-slate-300"
+                  className="rounded border-slate-300 text-[#0b2447]"
                 />
                 Replace existing project records before importing
               </label>
               {importError && (
-                <div className="rounded bg-rose-50 px-3 py-2 text-xs text-rose-700 border border-rose-200">
+                <div className="rounded-md bg-rose-50 px-3 py-2 text-xs text-rose-700 border border-rose-200">
                   {importError}
                 </div>
               )}
@@ -416,14 +419,14 @@ export function DocumentsPage({
                 <button
                   type="button"
                   onClick={() => setShowImportModal(false)}
-                  className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={importing}
-                  className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+                  className="rounded-lg bg-[#0b2447] px-4 py-2 text-xs font-semibold text-white hover:bg-[#143666] disabled:opacity-50 cursor-pointer"
                 >
                   {importing ? "Importing..." : "Import Records"}
                 </button>

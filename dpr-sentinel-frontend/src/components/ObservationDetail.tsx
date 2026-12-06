@@ -65,7 +65,7 @@ export function ObservationDetail({
 
   if (!observation) {
     return (
-      <div className="flex h-full min-h-[420px] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <div className="flex h-full min-h-[420px] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
         <div>
           <p className="text-sm font-medium text-slate-700">Select an observation</p>
           <p className="mt-1 text-xs text-slate-500">
@@ -101,11 +101,11 @@ export function ObservationDetail({
   const auditEntries = history ?? [];
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-        <div className="space-y-1.5">
+    <div className="rounded-lg border border-slate-300 bg-white shadow-xs overflow-hidden">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+        <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-bold text-slate-900">{observation.id}</span>
+            <span className="rounded bg-[#0b2447] px-2 py-0.5 font-mono text-xs font-bold text-white">{observation.id}</span>
             <SeverityBadge severity={observation.severity} />
             <CategoryBadge category={observation.category} />
             <ReviewStatusBadge status={observation.status} />
@@ -118,6 +118,7 @@ export function ObservationDetail({
           </div>
         </div>
       </div>
+      <div className="flex flex-col gap-4 p-5">
 
       {observation.expert_confirmation && (
         <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
@@ -311,6 +312,7 @@ export function ObservationDetail({
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

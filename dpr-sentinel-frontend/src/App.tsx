@@ -21,7 +21,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#f4f6f9] text-slate-900">
       <HeaderBar
         projects={state.projects}
         selectedProjectId={state.selectedProjectId}
@@ -35,7 +35,7 @@ export function App() {
         noticeText={state.noticeText}
       />
 
-      <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
         {activeTab === "workbench" && (
           <WorkbenchPage
             project={state.projectDetail}
@@ -62,6 +62,10 @@ export function App() {
         )}
         {activeTab === "rules" && <RulesPage />}
       </main>
+
+      <footer className="border-t border-slate-200 bg-white py-3 text-center text-[11px] text-slate-500">
+        National Highways Authority of India (NHAI) • DPR Sentinel Appraisal System • {state.noticeText}
+      </footer>
     </div>
   );
 }
