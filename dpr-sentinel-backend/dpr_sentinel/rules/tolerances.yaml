@@ -1,0 +1,28 @@
+# Tolerances used by the deterministic checks. To be calibrated with reviewing officers.
+
+length_tolerance_m: 1.0               # stated length vs chainage difference
+contiguity_tolerance_m: 0             # gap/overlap allowed between consecutive sections
+chainage_limit_slack_m: 0             # allowed overrun beyond project limits
+survey_location_tolerance_m: 2000     # survey location vs named junction
+duplicate_structure_tolerance_m: 20   # two structures closer than this are flagged
+entity_match_threshold: 85            # fuzzy name match score (0-100)
+
+# How to judge a recomputed total.
+#   exact    : only the total's own rounding (half a unit of its last digit)
+#   rounding : half a unit per addend (totals of rounded averages)
+#   absolute : fixed value
+#   relative : fraction of the stated total
+totals:
+  default: {mode: exact}
+  traffic_count.vehicles_total: {mode: rounding}
+  traffic_count.pcu_total: {mode: rounding}
+
+numbered_sequences:
+  - {kind: tcs_index, field: tcs_id, label: typical cross section}
+  - {kind: structure, field: structure_id, label: structure}
+
+expected_record_kinds:
+  structure: structure schedule
+  section: project section table
+  traffic_count: traffic count tables
+  tcs_index: typical cross-section index

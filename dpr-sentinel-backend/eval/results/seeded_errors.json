@@ -1,0 +1,212 @@
+{
+  "fixture": "nh753b_reconstructed.json",
+  "baseline_observations": 9,
+  "baseline_note": "Baseline observations on the unmodified records need manual verification (method 2) to establish the false-positive rate on real documents.",
+  "overall": {
+    "seeds": 15,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "per_category": {
+    "arithmetic": {
+      "seeds": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "chainage_swap": {
+      "seeds": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "count_mismatch": {
+      "seeds": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "missing_reference": {
+      "seeds": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "parameter_violation": {
+      "seeds": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  },
+  "combined_run": {
+    "new_observations": 22,
+    "expected_checks_firing": [
+      "ARITH.DISTRICT_SPLIT",
+      "ARITH.LENGTH_VS_CHAINAGE",
+      "ARITH.SECTION_CONTIGUITY",
+      "ARITH.STATED_TOTAL",
+      "ARITH.TRAFFIC_ROW_TOTAL",
+      "COMPL.NUMBERED_SEQUENCE",
+      "COMPL.STRUCTURE_TYPE_ROWS",
+      "R-ENV-01",
+      "R-GEO-01",
+      "R-STR-01",
+      "R-TCS-01",
+      "R-TRF-01",
+      "RECON.CHAINAGE_WITHIN_LIMITS",
+      "RECON.STRUCTURE_COUNT",
+      "RECON.STRUCTURE_ORDER"
+    ]
+  },
+  "seeds": [
+    {
+      "seed": "S01",
+      "category": "count_mismatch",
+      "description": "Major bridge count in summary changed 2 -> 3",
+      "detected": true,
+      "by": [
+        "RECON.STRUCTURE_COUNT"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S02",
+      "category": "count_mismatch",
+      "description": "Box culvert summary of 4 with no schedule rows",
+      "detected": true,
+      "by": [
+        "COMPL.STRUCTURE_TYPE_ROWS",
+        "RECON.STRUCTURE_COUNT"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S03",
+      "category": "chainage_swap",
+      "description": "Design chainages of MNB-5 and MNB-12 swapped",
+      "detected": true,
+      "by": [
+        "RECON.STRUCTURE_ORDER"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S04",
+      "category": "chainage_swap",
+      "description": "MNB-18 design chainage mistyped as 180+450 (outside limits)",
+      "detected": true,
+      "by": [
+        "RECON.CHAINAGE_WITHIN_LIMITS",
+        "RECON.STRUCTURE_ORDER"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S05",
+      "category": "chainage_swap",
+      "description": "Section S2 design end moved 150+500 -> 150+350 (gap)",
+      "detected": true,
+      "by": [
+        "ARITH.LENGTH_VS_CHAINAGE",
+        "ARITH.SECTION_CONTIGUITY"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S06",
+      "category": "arithmetic",
+      "description": "Bharuch district length 22.400 -> 22.500 km",
+      "detected": true,
+      "by": [
+        "ARITH.DISTRICT_SPLIT"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S07",
+      "category": "arithmetic",
+      "description": "Land-use stated total 56,230 -> 56,320 m",
+      "detected": true,
+      "by": [
+        "ARITH.STATED_TOTAL"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S08",
+      "category": "arithmetic",
+      "description": "Stated length of section S3 mistyped 22,240 -> 22,420 m",
+      "detected": true,
+      "by": [
+        "ARITH.LENGTH_VS_CHAINAGE"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S09",
+      "category": "arithmetic",
+      "description": "Netrang ADT total 13,794 -> 13,594 (outside rounding tolerance)",
+      "detected": true,
+      "by": [
+        "ARITH.TRAFFIC_ROW_TOTAL"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S10",
+      "category": "missing_reference",
+      "description": "Schedule applies TCS-14, not in the TCS index",
+      "detected": true,
+      "by": [
+        "R-TCS-01"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S11",
+      "category": "missing_reference",
+      "description": "MNB-8 row deleted from the schedule",
+      "detected": true,
+      "by": [
+        "COMPL.NUMBERED_SEQUENCE"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S12",
+      "category": "missing_reference",
+      "description": "National park segment added with no matching clearance",
+      "detected": true,
+      "by": [
+        "R-ENV-01"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S13",
+      "category": "parameter_violation",
+      "description": "Curve HC-2 radius 180 -> 100 m at 60 km/h",
+      "detected": true,
+      "by": [
+        "R-GEO-01"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S14",
+      "category": "parameter_violation",
+      "description": "MNB-3 total length 30 -> 75 m (major bridge by length)",
+      "detected": true,
+      "by": [
+        "R-STR-01"
+      ],
+      "other_new_observations": []
+    },
+    {
+      "seed": "S15",
+      "category": "parameter_violation",
+      "description": "Netrang ADT PCU 24,310 -> 6,100 (below 0.5 x vehicles)",
+      "detected": true,
+      "by": [
+        "R-TRF-01"
+      ],
+      "other_new_observations": []
+    }
+  ]
+}

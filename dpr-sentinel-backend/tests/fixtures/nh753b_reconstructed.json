@@ -1,0 +1,1317 @@
+{
+ "notice": [
+  "IMPORTANT: this is NOT extracted from the DPR. It reconstructs, in the",
+  "canonical record format, the figures quoted in the concept note's preliminary",
+  "review (Section 7), so the pipeline can be demonstrated end to end before the",
+  "real pages are ingested. Values the note does not give (most chainages,",
+  "structure lengths, category counts) are placeholders chosen to be internally",
+  "consistent, so that only the discrepancies the note reports show up."
+ ],
+ "records": [
+  {
+   "kind": "project",
+   "data": {
+    "name": "NH-753B GJ/MH Border - Sagbara - Dediapada - Netrang",
+    "design_start_m": 116670,
+    "design_end_m": 172900,
+    "stated_length_m": 56230,
+    "mode": "HAM"
+   },
+   "provenance": {
+    "document_name": "NH753B review summary (reconstructed)",
+    "table": null,
+    "row": null,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "section",
+   "data": {
+    "section_id": "S1",
+    "existing_from_m": 100000,
+    "existing_to_m": 117050,
+    "design_from_m": 116670,
+    "design_to_m": 134000,
+    "stated_length_m": 17330,
+    "length_axis": "design",
+    "district": "Narmada",
+    "lane_config": "2L+PS"
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Project sections",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "section",
+   "data": {
+    "section_id": "S2",
+    "existing_from_m": 117050,
+    "existing_to_m": 133900,
+    "design_from_m": 134000,
+    "design_to_m": 150500,
+    "stated_length_m": 16500,
+    "length_axis": "design",
+    "district": "Narmada",
+    "lane_config": "2L+PS"
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Project sections",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "section",
+   "data": {
+    "section_id": "S3",
+    "existing_from_m": 133900,
+    "existing_to_m": 156000,
+    "design_from_m": 150500,
+    "design_to_m": 172740,
+    "stated_length_m": 22240,
+    "length_axis": "design",
+    "district": "Bharuch",
+    "lane_config": "2L+PS"
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Project sections",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "section",
+   "data": {
+    "section_id": "S4",
+    "existing_from_m": 156000,
+    "existing_to_m": 156160,
+    "design_from_m": 172740,
+    "design_to_m": 172900,
+    "stated_length_m": 160,
+    "length_axis": "design",
+    "district": "Bharuch",
+    "lane_config": "2L+PS"
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Project sections",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "district_split",
+   "data": {
+    "district": "Narmada",
+    "stated_length_m": 33830
+   },
+   "provenance": {
+    "document_name": "NH753B review summary (reconstructed)",
+    "table": "District split",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "district_split",
+   "data": {
+    "district": "Bharuch",
+    "stated_length_m": 22400
+   },
+   "provenance": {
+    "document_name": "NH753B review summary (reconstructed)",
+    "table": "District split",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "lane_statement",
+   "data": {
+    "position": "last",
+    "length_m": 160.0,
+    "lanes": "4L",
+    "existing": true,
+    "source": "text"
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": null,
+    "row": null,
+    "raw_text": "The last 0.160 km of the project road is already four-lane.",
+    "method": "text",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-1",
+    "type": "minor_bridge",
+    "existing_ch_m": 101505,
+    "design_ch_m": 118200,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-2",
+    "type": "minor_bridge",
+    "existing_ch_m": 104211,
+    "design_ch_m": 120950,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-3",
+    "type": "minor_bridge",
+    "existing_ch_m": 105637,
+    "design_ch_m": 122400,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-4",
+    "type": "minor_bridge",
+    "existing_ch_m": 108225,
+    "design_ch_m": 125030,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-5",
+    "type": "minor_bridge",
+    "existing_ch_m": 110950,
+    "design_ch_m": 127800,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 5,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-6",
+    "type": "minor_bridge",
+    "existing_ch_m": 112770,
+    "design_ch_m": 129650,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 6,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-7",
+    "type": "minor_bridge",
+    "existing_ch_m": 114984,
+    "design_ch_m": 131900,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 7,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-8",
+    "type": "minor_bridge",
+    "existing_ch_m": 118480,
+    "design_ch_m": 135400,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 8,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-9",
+    "type": "minor_bridge",
+    "existing_ch_m": 120369,
+    "design_ch_m": 137250,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 9,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-10",
+    "type": "minor_bridge",
+    "existing_ch_m": 123075,
+    "design_ch_m": 139900,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 10,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-11",
+    "type": "minor_bridge",
+    "existing_ch_m": 124811,
+    "design_ch_m": 141600,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 11,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-12",
+    "type": "minor_bridge",
+    "existing_ch_m": 127109,
+    "design_ch_m": 143850,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 12,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-13",
+    "type": "minor_bridge",
+    "existing_ch_m": 129509,
+    "design_ch_m": 146200,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 13,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-14",
+    "type": "minor_bridge",
+    "existing_ch_m": 132317,
+    "design_ch_m": 148950,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 14,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-15",
+    "type": "minor_bridge",
+    "existing_ch_m": 135092,
+    "design_ch_m": 151700,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 15,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-16",
+    "type": "minor_bridge",
+    "existing_ch_m": 137676,
+    "design_ch_m": 154300,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 16,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-17",
+    "type": "minor_bridge",
+    "existing_ch_m": 141154,
+    "design_ch_m": 157800,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 17,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-18",
+    "type": "minor_bridge",
+    "existing_ch_m": 143787,
+    "design_ch_m": 160450,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 18,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-19",
+    "type": "minor_bridge",
+    "existing_ch_m": 147216,
+    "design_ch_m": 163900,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 35.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 19,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-20",
+    "type": "minor_bridge",
+    "existing_ch_m": 150495,
+    "design_ch_m": 167200,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 40.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 20,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MNB-21",
+    "type": "minor_bridge",
+    "existing_ch_m": 153625,
+    "design_ch_m": 170350,
+    "span_arrangement": "3 x 10.0 m",
+    "total_length_m": 30.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of minor bridges",
+    "row": 21,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MJB-1",
+    "type": "major_bridge",
+    "existing_ch_m": 116214,
+    "design_ch_m": 133150,
+    "span_arrangement": "6 x 25.0 m",
+    "total_length_m": 150.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of major bridges",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure",
+   "data": {
+    "structure_id": "MJB-2",
+    "type": "major_bridge",
+    "existing_ch_m": 142943,
+    "design_ch_m": 159600,
+    "span_arrangement": "6 x 25.0 m",
+    "total_length_m": 150.0,
+    "deck_width_m": 12.5
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "List of major bridges",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure_summary",
+   "data": {
+    "type": "minor_bridge",
+    "stated_count": 20
+   },
+   "provenance": {
+    "document_name": "NH753B review summary (reconstructed)",
+    "table": "Abstract of structures",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "structure_summary",
+   "data": {
+    "type": "major_bridge",
+    "stated_count": 2
+   },
+   "provenance": {
+    "document_name": "NH753B review summary (reconstructed)",
+    "table": "Abstract of structures",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "design_speed_section",
+   "data": {
+    "from_m": 118000,
+    "to_m": 126420,
+    "design_speed_kmph": 80,
+    "stated_length_m": 8420,
+    "restricted": true
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Restricted design speed sections",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "design_speed_section",
+   "data": {
+    "from_m": 128000,
+    "to_m": 134115,
+    "design_speed_kmph": 60,
+    "stated_length_m": 6115,
+    "restricted": true
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Restricted design speed sections",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "design_speed_section",
+   "data": {
+    "from_m": 140000,
+    "to_m": 145301,
+    "design_speed_kmph": 80,
+    "stated_length_m": 5301,
+    "restricted": true
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Restricted design speed sections",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "design_speed_section",
+   "data": {
+    "from_m": 150000,
+    "to_m": 154920,
+    "design_speed_kmph": 60,
+    "stated_length_m": 4920,
+    "restricted": true
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Restricted design speed sections",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "stated_total",
+   "data": {
+    "subject": "design_speed_section.stated_length_m",
+    "value": 24760,
+    "scope": "Restricted design speed sections",
+    "label": "restricted-speed section lengths (m)"
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Restricted design speed sections",
+    "row": 5,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "horizontal_curve",
+   "data": {
+    "curve_id": "HC-1",
+    "design_ch_m": 121300,
+    "radius_m": 400,
+    "design_speed_kmph": 80
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Horizontal curves",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "horizontal_curve",
+   "data": {
+    "curve_id": "HC-2",
+    "design_ch_m": 130100,
+    "radius_m": 180,
+    "design_speed_kmph": 60
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Horizontal curves",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "horizontal_curve",
+   "data": {
+    "curve_id": "HC-3",
+    "design_ch_m": 147800,
+    "radius_m": 700,
+    "design_speed_kmph": 100
+   },
+   "provenance": {
+    "document_name": "Design report (reconstructed)",
+    "table": "Horizontal curves",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "named_place",
+   "data": {
+    "name": "Sagbara Chokdi",
+    "design_ch_m": 123410
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Major junctions",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "named_place",
+   "data": {
+    "name": "Dediyapada Bypass",
+    "design_ch_m": 146900
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "Major junctions",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_count",
+   "data": {
+    "location": "Dediyapada Bypass",
+    "location_ch_m": 146900,
+    "direction": "UP",
+    "period": "peak hour",
+    "vehicles_total": 3530,
+    "pcu_total": 1050
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Peak hour traffic",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_count",
+   "data": {
+    "location": "Dediyapada Bypass",
+    "location_ch_m": 146900,
+    "direction": "DOWN",
+    "period": "peak hour",
+    "vehicles_total": 3507,
+    "pcu_total": 350
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Peak hour traffic",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_count",
+   "data": {
+    "location": "Sagbara Chokdi",
+    "location_ch_m": 123410,
+    "direction": "UP",
+    "period": "peak hour",
+    "vehicles_total": 3679,
+    "pcu_total": 1116
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Peak hour traffic",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_count",
+   "data": {
+    "location": "Sagbara Chokdi",
+    "location_ch_m": 123410,
+    "direction": "DOWN",
+    "period": "peak hour",
+    "vehicles_total": 3205,
+    "pcu_total": 933
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Peak hour traffic",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_count",
+   "data": {
+    "location": "Netrang",
+    "location_ch_m": 171500,
+    "period": "7-day ADT",
+    "vehicles_total": 13794,
+    "pcu_total": 24310.0,
+    "categories": {
+     "Car/Jeep/Van": 5120,
+     "Two wheeler": 3846,
+     "Auto": 612,
+     "Bus": 410,
+     "LCV": 1180,
+     "2-Axle": 1205,
+     "3-Axle": 803,
+     "MAV": 520,
+     "Tractor": 100
+    }
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Average daily traffic",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "traffic_survey",
+   "data": {
+    "location": "Near Sagbara",
+    "location_ch_m": 137800,
+    "start_date": "2026-03-07",
+    "end_date": "2026-03-14",
+    "averaging_basis_days": 7
+   },
+   "provenance": {
+    "document_name": "Traffic report (reconstructed)",
+    "table": "Survey locations",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-1"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-2"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-3"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-4"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-5"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 5,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-6"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 6,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-7"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 7,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-8"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 8,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-10"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 9,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-11"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 10,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_index",
+   "data": {
+    "tcs_id": "TCS-12"
+   },
+   "provenance": {
+    "document_name": "TCS index (reconstructed)",
+    "table": "TCS index",
+    "row": 11,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_reference",
+   "data": {
+    "tcs_id": "TCS-1",
+    "design_from_m": 116670,
+    "design_to_m": 134000
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "TCS application",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_reference",
+   "data": {
+    "tcs_id": "TCS-3",
+    "design_from_m": 134000,
+    "design_to_m": 150500
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "TCS application",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_reference",
+   "data": {
+    "tcs_id": "TCS-5",
+    "design_from_m": 150500,
+    "design_to_m": 172740
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "TCS application",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "tcs_reference",
+   "data": {
+    "tcs_id": "TCS-12",
+    "design_from_m": 172740,
+    "design_to_m": 172900
+   },
+   "provenance": {
+    "document_name": "Schedule (reconstructed)",
+    "table": "TCS application",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "agricultural",
+    "from_m": 116670,
+    "to_m": 140000,
+    "stated_length_m": 23330
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 1,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "forest",
+    "from_m": 140000,
+    "to_m": 145500,
+    "stated_length_m": 5500
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 2,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "wildlife_sanctuary",
+    "from_m": 145500,
+    "to_m": 146900,
+    "stated_length_m": 1400
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 3,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "built_up",
+    "from_m": 146900,
+    "to_m": 148200,
+    "stated_length_m": 1300
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 4,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "wildlife_sanctuary",
+    "from_m": 148200,
+    "to_m": 149560,
+    "stated_length_m": 1360
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 5,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "agricultural",
+    "from_m": 149560,
+    "to_m": 172900,
+    "stated_length_m": 23340
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 6,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "stated_total",
+   "data": {
+    "subject": "land_use.stated_length_m",
+    "value": 56230,
+    "scope": "Land use along the alignment",
+    "label": "land-use lengths (m)"
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": "Land use along the alignment",
+    "row": 7,
+    "raw_text": null,
+    "method": "manual",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "land_use",
+   "data": {
+    "category": "wildlife_sanctuary",
+    "stated_length_m": 2760.0,
+    "source": "text"
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": null,
+    "row": null,
+    "raw_text": "The alignment runs for 2.76 km along the boundary of the wildlife sanctuary.",
+    "method": "text",
+    "confidence": 1.0
+   }
+  },
+  {
+   "kind": "clearance",
+   "data": {
+    "name": "Forest Clearance",
+    "source": "text"
+   },
+   "provenance": {
+    "document_name": "Environment chapter (reconstructed)",
+    "table": null,
+    "row": null,
+    "raw_text": "Forest Clearance",
+    "method": "text",
+    "confidence": 1.0
+   }
+  }
+ ]
+}

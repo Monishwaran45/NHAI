@@ -1,0 +1,27 @@
+# Environment and clearance rules.
+rules:
+  - id: R-ENV-01
+    title: Clearances implied by land-use categories are mentioned in the clearance section
+    applies_to: land_use
+    when: "lookup('required_clearances', category) is not None"
+    assert: "len(missing('clearance', 'name', lookup('required_clearances', category))) == 0"
+    values:
+      category_label: "label(category)"
+      required: "join(lookup('required_clearances', category))"
+      not_mentioned: "join(missing('clearance', 'name', lookup('required_clearances', category)))"
+    tables:
+      required_clearances:
+        forest: [Forest Clearance]
+        reserved_forest: [Forest Clearance]
+        protected_forest: [Forest Clearance]
+        wildlife_sanctuary: [Wildlife Clearance]
+        national_park: [Wildlife Clearance]
+        tiger_reserve: [Wildlife Clearance]
+        eco_sensitive_zone: [Wildlife Clearance]
+    subject: "{category}"
+    evidence_fields: [category, stated_length_m, from_m, to_m]
+    severity: Advisory
+    expert_confirmation: true
+    requirement: "Forest (Conservation) Act, 1980 and Wild Life (Protection) Act, 1972 (NBWL recommendation for works in or near protected areas)"
+    message: "The alignment passes land classified as {category_label}, which normally requires {required}; the clearance section does not mention {not_mentioned}. Lengths involved are listed in the evidence."
+    suggested_action: "Environment expert to confirm whether {not_mentioned} is required for this stretch (inside the protected area, its boundary or its eco-sensitive zone) and, if so, add it to the clearance plan and schedule."

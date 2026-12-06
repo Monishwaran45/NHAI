@@ -1,0 +1,2 @@
+[console_scripts]
+dpr-sentinel = dpr_sentinel.cli:main

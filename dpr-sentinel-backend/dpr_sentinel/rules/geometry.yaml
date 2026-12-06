@@ -1,0 +1,34 @@
+# Geometric design rules.
+# STATUS: draft - values and clause references must be confirmed by a highway engineer
+# before the demonstration (concept note, Section 4.5).
+rules:
+  - id: R-GEO-01
+    title: Horizontal curve radius not below the minimum for the design speed
+    status: draft
+    applies_to: horizontal_curve
+    when: "radius_m is not None and design_speed_kmph is not None"
+    assert: "radius_m >= lookup('min_radius_m', design_speed_kmph)"
+    values:
+      minimum_radius_m: "lookup('min_radius_m', design_speed_kmph)"
+    # Values computed from R = V^2 / (127 (e + f)) with e = 0.07 and f = 0.15, rounded up to
+    # the next 5 m. Replace with the tabulated values of the adopted code (IRC:73 / IRC:SP:84).
+    tables:
+      min_radius_m: {120: 520, 100: 360, 80: 230, 65: 155, 60: 130, 50: 90, 40: 60, 30: 35, 20: 15}
+    subject: "{curve_id}@{design_ch_m}"
+    evidence_fields: [curve_id, design_ch_m, radius_m, design_speed_kmph]
+    severity: Major
+    requirement: "Minimum radius of horizontal curve for design speed (IRC:73 / IRC:SP:84) [clause to be confirmed]"
+    message: "Curve {curve_id} at Ch. {design_ch} has a radius of {radius_m} m, below the minimum of {minimum_radius_m} m for a design speed of {design_speed_kmph} km/h."
+    suggested_action: "Revise the curve radius, or reduce and sign the design speed for this curve with justification in the design report."
+
+  - id: R-TCS-01
+    title: Typical cross section referenced in the schedule exists in the TCS index
+    applies_to: tcs_reference
+    when: "count('tcs_index') > 0"
+    assert: "exists('tcs_index', 'tcs_id', tcs_id)"
+    subject: "{tcs_id}"
+    evidence_fields: [tcs_id, design_from_m, design_to_m]
+    severity: Minor
+    requirement: "Schedule and TCS drawings must be mutually consistent"
+    message: "{tcs_id} is applied from Ch. {design_from} to Ch. {design_to} but is not listed in the typical cross-section index."
+    suggested_action: "Add {tcs_id} to the TCS index and drawings, or correct the reference in the schedule."

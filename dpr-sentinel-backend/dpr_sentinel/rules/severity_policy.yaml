@@ -1,0 +1,51 @@
+# Transparent severity assignment for the coded checks.
+# Rule-file findings take the severity written in the rule.
+#
+# Each entry is either a fixed severity or banded on the finding's magnitude:
+#   within_tolerance: severity used when the difference is inside the tolerance
+#   bands: evaluated in order; first band whose max_abs / max_rel bound holds wins
+#
+# Critical  - affects approval of the DPR
+# Major     - likely to affect quantities, design or cost
+# Minor     - local inconsistency with limited impact
+# Advisory  - observation or tolerance-level difference for the officer's attention
+
+RECON.STRUCTURE_COUNT: Major
+RECON.LANE_CONFIG: Major
+RECON.CHAINAGE_WITHIN_LIMITS: Major
+RECON.SURVEY_LOCATION: Minor
+RECON.DUPLICATE_STRUCTURE: Minor
+RECON.STRUCTURE_ORDER: Major
+
+ARITH.LENGTH_VS_CHAINAGE:
+  bands:
+    - {max_abs: 10, severity: Minor}
+    - {severity: Major}
+ARITH.SECTION_CONTIGUITY:
+  bands:
+    - {max_abs: 10, severity: Minor}
+    - {severity: Major}
+ARITH.STATED_TOTAL:
+  within_tolerance: Advisory
+  bands:
+    - {max_rel: 0.01, severity: Minor}
+    - {severity: Major}
+ARITH.TRAFFIC_ROW_TOTAL:
+  within_tolerance: Advisory
+  bands:
+    - {max_rel: 0.01, severity: Minor}
+    - {severity: Major}
+ARITH.DISTRICT_SPLIT:
+  bands:
+    - {max_rel: 0.005, severity: Minor}
+    - {severity: Major}
+ARITH.PROTECTED_SEGMENTS:
+  bands:
+    - {max_abs: 50, severity: Minor}
+    - {severity: Major}
+
+COMPL.NUMBERED_SEQUENCE: Minor
+COMPL.STRUCTURE_TYPE_ROWS: Major
+COMPL.SOURCE_PRESENT: Advisory
+
+default: Minor

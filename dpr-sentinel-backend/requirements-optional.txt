@@ -1,0 +1,5 @@
+# Optional components (not needed for the default pipeline)
+PyMuPDF>=1.24           # faster text-layer probing / rendering if you extend the readers
+camelot-py>=0.11        # alternative lattice/stream table extraction for difficult tables
+paddleocr>=2.7          # alternative OCR engine (set DPR_OCR_ENGINE=paddle)
+psycopg[binary]>=3.1    # if you move the canonical store to PostgreSQL

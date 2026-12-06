@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.venv/
+*.sqlite3
+# DPR sample material must not be committed (concept note, Section 12)
+samples/

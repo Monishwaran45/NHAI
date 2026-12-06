@@ -1,0 +1,32 @@
+# Traffic survey and analysis rules.
+rules:
+  - id: R-TRF-01
+    title: PCU total not lower than the minimum PCU factor times the vehicle count
+    applies_to: traffic_count
+    when: "pcu_total is not None and vehicles_total is not None and vehicles_total > 0"
+    assert: "pcu_total >= params['min_pcu_factor'] * vehicles_total"
+    values:
+      minimum_possible_pcu: "round(params['min_pcu_factor'] * vehicles_total, 1)"
+    params:
+      min_pcu_factor: 0.5      # lowest PCU factor in IRC:64 (bicycle / two-wheeler). To be confirmed.
+    subject: "{period}"          # one observation per count period, listing every failing station
+    group_message: "PCU values lower than possible at {n} count stations/directions:"
+    evidence_fields: [location, direction, period, vehicles_total, pcu_total]
+    severity: Major
+    requirement: "IRC:64 PCU equivalence factors (lowest factor 0.5) [to be confirmed]"
+    message: "At {location} ({direction}, {period}), {vehicles_total} vehicles are stated as {pcu_total} PCU, which is below the lowest possible value of {minimum_possible_pcu} PCU."
+    suggested_action: "Recompute the PCU from the category-wise counts using the adopted PCU factors and update the capacity and lane-requirement analysis that uses it."
+
+  - id: R-TRF-02
+    title: Survey period consistent with the stated averaging basis
+    applies_to: traffic_survey
+    when: "averaging_basis_days is not None and start_date is not None and end_date is not None"
+    assert: "days_inclusive(start_date, end_date) == averaging_basis_days"
+    values:
+      calendar_days: "days_inclusive(start_date, end_date)"
+    subject: "{location}|{start_date}|{end_date}"
+    evidence_fields: [start_date, end_date, averaging_basis_days]
+    severity: Advisory
+    requirement: "IRC:9 / IRC:SP:19 traffic census practice: 7-day continuous 24-hour count"
+    message: "Traffic is reported as a {averaging_basis_days}-day average, but the survey dates {start_date} to {end_date} cover {calendar_days} calendar days."
+    suggested_action: "Confirm whether the count ran for {averaging_basis_days} x 24 hours starting and ending at the same hour (which spans {calendar_days} calendar dates), or whether one day was dropped or added; state the basis explicitly."
