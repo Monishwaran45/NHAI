@@ -93,7 +93,6 @@ export function HeaderBar({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Project switcher */}
             <div className="flex items-center gap-1.5">
               <label htmlFor="project-select" className="text-xs text-slate-300">
                 Project:
@@ -122,7 +121,6 @@ export function HeaderBar({
               </button>
             </div>
 
-            {/* Officer attribution */}
             <div className="flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2 py-1">
               <User className="h-3.5 w-3.5 text-slate-400" />
               <input
@@ -137,7 +135,6 @@ export function HeaderBar({
           </div>
         </div>
 
-        {/* Navigation tabs */}
         <div className="mx-auto flex max-w-[1440px] gap-1 px-4 sm:px-6 border-t border-slate-800">
           <button
             type="button"

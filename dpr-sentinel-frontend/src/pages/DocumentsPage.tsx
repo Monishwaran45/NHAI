@@ -172,7 +172,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
 
   return (
     <div className="space-y-6">
-      {/* Upload Section */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -246,7 +245,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
         )}
       </div>
 
-      {/* Documents Table */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
         <div className="border-b border-slate-200 px-5 py-3.5">
           <h2 className="text-sm font-semibold text-slate-900">
@@ -317,7 +315,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
         )}
       </div>
 
-      {/* Canonical Records Explorer */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
           <div>
@@ -387,7 +384,6 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
         )}
       </div>
 
-      {/* Import Canonical Records Modal */}
       {showImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
           <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-5 shadow-xl">

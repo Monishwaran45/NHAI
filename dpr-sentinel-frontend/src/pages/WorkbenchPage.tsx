@@ -60,7 +60,6 @@ export function WorkbenchPage({
   const [selectedFingerprint, setSelectedFingerprint] = useState<string | null>(null);
   const [inspectingEvidence, setInspectingEvidence] = useState<Evidence | null>(null);
 
-  // Filters
   const [severityFilter, setSeverityFilter] = useState<string>("");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<string>("");
@@ -211,7 +210,6 @@ export function WorkbenchPage({
 
   return (
     <div className="space-y-4">
-      {/* Run Control Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -285,7 +283,6 @@ export function WorkbenchPage({
         </div>
       )}
 
-      {/* KPI Summary Strip */}
       {runResult && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {SEVERITIES.map((sev) => (
@@ -331,7 +328,6 @@ export function WorkbenchPage({
         </div>
       )}
 
-      {/* Main Split-Pane */}
       {loadingRun ? (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
           Loading validation run...
@@ -345,7 +341,6 @@ export function WorkbenchPage({
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-12">
-          {/* Left Pane: Observations / Passed list */}
           <div className="flex flex-col gap-3 lg:col-span-5">
             <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs space-y-2.5">
               <div className="flex items-center justify-between gap-2">
@@ -434,7 +429,6 @@ export function WorkbenchPage({
               )}
             </div>
 
-            {/* List */}
             <div className="max-h-[68vh] space-y-2 overflow-y-auto pr-0.5">
               {listMode === "observations" ? (
                 filteredObservations.length === 0 ? (
@@ -496,7 +490,6 @@ export function WorkbenchPage({
             </div>
           </div>
 
-          {/* Right Pane: Observation Detail */}
           <div className="lg:col-span-7">
             <ObservationDetail
               projectId={project.id}
