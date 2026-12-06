@@ -9,7 +9,6 @@ export default defineConfig({
     'quality/no-unsafe-dictionary-type': 'off',
     'react-hooks/exhaustive-deps': 'off',
     'react/set-state-in-effect': 'off',
-    'typescript/no-unsafe-type-assertion': 'off',
   },
   overrides: [
     {

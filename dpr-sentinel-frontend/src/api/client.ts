@@ -30,8 +30,8 @@ export class ApiError extends Error {
 }
 
 export function getApiBaseUrl(): string {
-  const envUrl = import.meta.env?.VITE_API_BASE_URL as string | undefined;
-  if (envUrl && envUrl.trim().length > 0) {
+  const envUrl = import.meta.env.VITE_API_BASE_URL;
+  if (typeof envUrl === "string" && envUrl.trim().length > 0) {
     return envUrl.replace(/\/+$/, "");
   }
   return "/api";
@@ -43,8 +43,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!res.ok) {
     let detail = `Request failed with status ${res.status}`;
     try {
-      const data = (await res.json()) as { detail?: string };
-      if (data && typeof data.detail === "string") {
+      const data: unknown = await res.json();
+      if (
+        typeof data === "object" &&
+        data !== null &&
+        "detail" in data &&
+        typeof data.detail === "string"
+      ) {
         detail = data.detail;
       }
     } catch {
@@ -53,6 +58,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(res.status, detail);
   }
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Response.json() returns Promise<any> at the FastAPI client boundary
   return (await res.json()) as T;
 }
 

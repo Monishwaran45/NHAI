@@ -148,9 +148,13 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     setImporting(true);
     setImportError(null);
     try {
-      const parsed = JSON.parse(importJson) as Array<RecordItem> | { records: Array<RecordItem> };
-      const list = Array.isArray(parsed) ? parsed : parsed.records;
-      if (!Array.isArray(list)) {
+      const parsed: unknown = JSON.parse(importJson);
+      const list: unknown = Array.isArray(parsed)
+        ? parsed
+        : typeof parsed === "object" && parsed !== null && "records" in parsed
+          ? parsed.records
+          : null;
+      if (!Array.isArray(list) || !list.every((item): item is RecordItem => typeof item === "object" && item !== null && "kind" in item && "data" in item)) {
         throw new Error("Expected a JSON array of records or { records: [...] }");
       }
       const res = await api.importRecords(project.id, list, replaceRecords);
