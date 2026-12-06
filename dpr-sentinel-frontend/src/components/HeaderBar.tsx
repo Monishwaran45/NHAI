@@ -53,8 +53,8 @@ export function HeaderBar({
       await onCreateProject(trimmed);
       setNewProjectName("");
       setShowNewModal(false);
-    } catch (err) {
-      setCreateError(err instanceof Error ? err.message : "Failed to create project");
+    } catch (error) {
+      setCreateError(error instanceof Error ? error.message : "Failed to create project");
     } finally {
       setCreating(false);
     }

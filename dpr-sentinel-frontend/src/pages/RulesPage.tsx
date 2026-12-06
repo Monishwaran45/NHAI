@@ -18,9 +18,9 @@ export function RulesPage() {
       .then((res) => {
         if (!cancelled) setData(res);
       })
-      .catch((err) => {
+      .catch((error_) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load rules");
+          setError(error_ instanceof Error ? error_.message : "Failed to load rules");
         }
       })
       .finally(() => {

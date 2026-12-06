@@ -99,8 +99,8 @@ export function ObservationDetail({
       const updatedHistory = await api.getReviewHistory(projectId, observation.fingerprint);
       setHistory(updatedHistory);
       onReviewSubmitted(observation.fingerprint, status, trimmedRemarks || null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to submit review");
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : "Failed to submit review");
     } finally {
       setSubmitting(false);
     }

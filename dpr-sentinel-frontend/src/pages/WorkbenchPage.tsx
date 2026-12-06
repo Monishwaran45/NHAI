@@ -101,9 +101,9 @@ export function WorkbenchPage({
           });
         }
       })
-      .catch((err) => {
+      .catch((error) => {
         if (!cancelled) {
-          setRunError(err instanceof Error ? err.message : "Failed to load run");
+          setRunError(error instanceof Error ? error.message : "Failed to load run");
         }
       })
       .finally(() => {
@@ -164,8 +164,8 @@ export function WorkbenchPage({
       setSelectedRunId(created.run_id);
       setSelectedFingerprint(created.observations[0]?.fingerprint ?? null);
       await onProjectRefresh();
-    } catch (err) {
-      setRunError(err instanceof Error ? err.message : "Validation run failed");
+    } catch (error) {
+      setRunError(error instanceof Error ? error.message : "Validation run failed");
     } finally {
       setRunningValidation(false);
     }

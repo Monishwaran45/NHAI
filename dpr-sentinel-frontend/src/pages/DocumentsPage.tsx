@@ -120,8 +120,8 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
         } records.`
       );
       await Promise.all([onProjectRefresh(), fetchRecords()]);
-    } catch (err) {
-      setUploadError(err instanceof Error ? err.message : "Upload failed");
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Upload failed");
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -135,8 +135,8 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
     try {
       await api.reextractDocument(project.id, did, newClass);
       await Promise.all([onProjectRefresh(), fetchRecords()]);
-    } catch (err) {
-      setUploadError(err instanceof Error ? err.message : "Re-extraction failed");
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Re-extraction failed");
     } finally {
       setReextractingId(null);
     }
@@ -158,8 +158,8 @@ export function DocumentsPage({ project, onProjectRefresh }: DocumentsPageProps)
       setShowImportModal(false);
       setImportJson("");
       await fetchRecords();
-    } catch (err) {
-      setImportError(err instanceof Error ? err.message : "Failed to import records");
+    } catch (error) {
+      setImportError(error instanceof Error ? error.message : "Failed to import records");
     } finally {
       setImporting(false);
     }
