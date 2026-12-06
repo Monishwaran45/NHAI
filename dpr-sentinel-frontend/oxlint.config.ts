@@ -19,7 +19,6 @@ export default defineConfig({
     'typescript/use-unknown-in-catch-callback-variable': 'off',
     'unicorn/catch-error-name': 'off',
     'unicorn/prefer-string-raw': 'off',
-    'unicorn/prefer-string-replace-all': 'off',
   },
   overrides: [
     {
