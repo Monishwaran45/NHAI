@@ -11,7 +11,6 @@ export default defineConfig({
     'react/set-state-in-effect': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-misused-promises': 'off',
-    'typescript/no-non-null-assertion': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
     'typescript/use-unknown-in-catch-callback-variable': 'off',
   },
