@@ -2,8 +2,8 @@ services:
   - type: web
     name: nhai-dpr-sentinel-api
     runtime: docker
-    rootDir: dpr-sentinel-backend
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./dpr-sentinel-backend/Dockerfile
+    dockerContext: ./dpr-sentinel-backend
     healthCheckPath: /health
     envVars:
       - key: DPR_DATA_DIR
