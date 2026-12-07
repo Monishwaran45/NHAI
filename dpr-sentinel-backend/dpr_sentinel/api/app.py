@@ -25,9 +25,15 @@ app = FastAPI(
     version="0.1.0",
     description="AI-assisted cross-document validation for NHAI DPR appraisal. " + DISCLAIMER,
 )
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173",
-                                                  "http://localhost:3000"],
-                   allow_methods=["*"], allow_headers=["*"])
+_default_origins = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000"]
+_extra_origins = [o.strip() for o in os.environ.get("DPR_CORS_ORIGINS", "").split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_default_origins + _extra_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 _service: Optional[DPRService] = None
 

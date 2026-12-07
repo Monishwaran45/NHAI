@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: nhai-dpr-sentinel-api
+    runtime: docker
+    rootDir: dpr-sentinel-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DPR_DATA_DIR
+        value: /tmp/dpr_data
+      - key: DPR_DB_PATH
+        value: /tmp/dpr_data/dpr_sentinel.sqlite3
+      - key: DPR_OCR_ENGINE
+        value: tesseract
